@@ -32,7 +32,7 @@ a{color:var(--acc)}
 <div class="wrap">
 <header class="hd">
 <h1>News Signal</h1>
-<div class="sub">A 30-day catalyst tracker for the ten largest US names in seven sectors. Every lean below is derived from published news flow and the dated events falling before 28 January 2027 — not from price models, technicals or earnings estimates.</div>
+<div class="sub">A catalyst tracker for the ten largest US names in seven sectors, on two horizons. The one-month view is built from published news flow and the dated events falling before 28 January 2027. The twelve-month view measures the gap to a named external anchor. Neither is built from price models, technicals or earnings estimates of mine.</div>
 <span class="stamp">News through 28 Dec 2026 · horizon 28 Jan 2027 · 70 tickers</span>
 <div class="stale" id="stale"></div>
 <div class="warn"><b>Read this first.</b> News is priced in within minutes of publication. This tool does not predict prices and shows no price targets — a "lean" here means the news flow and scheduled events tilt the next month in one direction, which is a very different and much weaker claim. Conviction ratings measure how much evidence sits behind each call, not how likely it is to pay. Not investment advice.</div>
@@ -116,6 +116,16 @@ select.f{background:var(--card);border:1px solid var(--line);color:var(--tx);bor
 .tag{font-size:11px;color:var(--dim);background:var(--card2);border:1px solid var(--line);border-radius:5px;padding:3px 8px}
 .tag.lo{color:var(--neut);border-color:#4a3c1a}
 .px{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+.hz{margin-top:13px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.hz .row{padding:10px 12px;border-bottom:1px solid var(--line)}
+.hz .row:last-child{border-bottom:0}
+.hz .hd2{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--faint);font-weight:650;margin-bottom:4px}
+.hz .gap{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.hz .gap.up{color:var(--bull)}.hz .gap.dn{color:var(--bear)}.hz .gap.na{color:var(--faint);font-size:13px;font-weight:600}
+.hz .anc{font-size:12px;color:var(--dim);margin-top:2px}
+.hz .cav{font-size:12.5px;color:#b9c4d2;margin-top:6px}
+.hzmini{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:3px}
+.hzmini.up{color:var(--bull)}.hzmini.dn{color:var(--bear)}
 </style>
 
 <style>
@@ -138,6 +148,18 @@ select.f{background:var(--card);border:1px solid var(--line);color:var(--tx);bor
 <p>How a January hike cuts. Long-duration growth and anything financed by borrowing sit on the wrong side; a flat curve hurts banks regardless of their earnings.</p>
 <h3>3. Scheduled catalyst</h3>
 <p>A dated binary event inside the window widens the range of outcomes. It does not change the direction of the lean — it lowers the conviction behind it.</p>
+<h3>Why there is no 1-month percentage</h3>
+<p>Because it would be invented. A one-month price move is dominated by things no news archive contains — positioning, flows, whatever lands tomorrow — and a number in that slot would become the most-looked-at figure on the page while being the least defensible thing on it. In its place each card shows <b>observed sensitivity</b>: how far the stock actually moved on its own December catalysts. That is backward-looking fact, and it tells you the realistic amplitude to expect from the next headline without pretending to know its direction.</p>
+<h3>What the 12-month percentage is, and is not</h3>
+<p>It is the distance from today's reference price to a <b>named external anchor</b> — an analyst consensus, a prior high, a historical multiple — with the anchor printed next to it. It is arithmetic on someone else's published number, not a forecast of mine. Three anchor types appear:</p>
+<ul>
+<li><b>Consensus target.</b> What analysts publish. Useful, and routinely wrong in the same direction as the recent price — targets get cut after falls and raised after rallies.</li>
+<li><b>Recovery to a prior high.</b> Used across banking, where the gap exists because the market repriced the sector. It answers "what would getting back there be worth", never "will it".</li>
+<li><b>Multiple reversion.</b> Used where a stock trades far from its own history — the only place a negative number appears.</li>
+</ul>
+<p>Where no anchor was found the card says <b>Not estimated</b> rather than filling the space. A blank is not a neutral view; it means go and look it up.</p>
+<h3>The yardstick</h3>
+<p>The S&amp;P 500 closed at 7,418.97 on 28 December, 4.96% below its 6 October record of 7,818.93, having rallied nearly 8% off the 6,893.46 low of 15 December. Strategist targets for end-2027 sit at 8,700 (Goldman Sachs, Morgan Stanley) and 9,000 (Deutsche Bank) — roughly <b>+17% to +21%</b> from here. Judge every individual percentage on this page against that, not against zero.</p>
 <h3>Conviction, honestly</h3>
 <p><code>●●●●●</code> means the evidence is specific, dated and company-level. <code>●●○○○</code> means the call rests on sector read-through and nothing more. Low-evidence names are tagged <span class="tag lo">thin evidence</span> on the card rather than quietly padded out. Twenty-odd names on this list have genuinely thin December news flow, and saying so is more useful than inventing a story for them.</p>
 <h3>What this cannot do</h3>
@@ -593,6 +615,106 @@ el.innerHTML="<b>Expired — do not trade on this.</b> The 30-day horizon closed
 }
 })();
 
+// HORIZONS. Two different kinds of claim, deliberately kept apart.
+//   m1 — one month. NO percentage. Observed sensitivity: how far this stock actually
+//        moved on its December catalysts, and what the next trigger is. Backward-looking
+//        fact, not a forecast, because a one-month news forecast is not a real thing.
+//   gap — twelve months. Distance from today's reference price to a NAMED external anchor
+//        (an analyst consensus, a prior high, a historical multiple). Arithmetic on a
+//        published number. It is what someone else thinks, measured — not a prediction.
+const H={
+NVDA:{m1:"Fell 5% on the 22 Dec export vote, about 6% on 7 Dec China scrutiny, and 16.3% across the four sessions after the late 10-Q notice. A 5%-plus day on regulatory news is now the norm here, in both directions.",
+gap:"+60%",dir:"up",anchor:"Consensus 12-month target around $217, across 44 analysts publishing in the last three months",
+cav:"The lowest analyst target on the stock is $130 — below the current price. 51 of 65 analysts still rate it buy or strong buy, but targets have been cut through December and most were set before the governance news. Widest target spread on this list: $130 to $369."},
+AAPL:{m1:"The quietest megacap of the month — roughly ±1% days throughout, including on the trade-truce rally.",
+gap:"+17% / −19%",dir:"na",anchor:"Two published views that flatly disagree: a 12-month target of $401.88, against a model fair value of $277.40",
+cav:"The widest disagreement in the Magnificent Seven, and the reason there is no single number here. Six sell ratings against 26 buys. Trades at 38x trailing earnings versus Microsoft's 26 and Nvidia's 28 — you are paying a premium for lower AI-spending exposure."},
+MSFT:{m1:"Moved on sector flow rather than its own news: 1.9% on 8 Dec, 1.4% on 24 Dec, and a 9% week into 24 Dec off a low base.",
+gap:"+36% to +44%",dir:"up",anchor:"Consensus around $636; JPMorgan's December-2027 target is $625",
+cav:"JPMorgan added it to its Analyst Focus List calling the pullback an attractive entry. The multiple has already derated from 27x to 21x forward earnings — much of the bad news is priced, which cuts both ways."},
+GOOGL:{m1:"Repeated 2–3% drops on legal headlines: −2.6% on the education lawsuit, −2.7% and −2.0% on the antitrust-tying letter. Each individual story is small; they arrive weekly.",
+gap:null,anchor:"Shows positive upside on both analyst targets and model fair value, but no figure captured here",
+cav:"Do not read the absent number as neutral. The legal calendar is the variable, and no analyst target prices a Chrome or Android divestiture."},
+META:{m1:"The month's biggest mover: +30.5% over four weeks, +4.01% on 7 Dec alone as Muse launched. Sensitivity runs in both directions at that speed.",
+gap:null,anchor:"No 12-month consensus captured",
+cav:"Among the large caps most frequently recommended by strategists for 2027. After a 30% month, the anchor that matters is the cost line at Q4 earnings, not a target price."},
+AVGO:{m1:"Gained 32% in a month on the 9 Dec results, and fell only 2.71% on the 22 Dec export vote while peers fell 5–6% — visibly less China-exposed.",
+gap:null,anchor:"No 12-month consensus captured",
+cav:"Named among the large caps strategists most often recommend for 2027. Weigh that against residual value guarantee exposure heading toward roughly $50bn by end-FY2027, from $1.5bn."},
+TSLA:{m1:"−10.36% in one session on 7 Dec when the SpaceX merger talks collapsed. That single event is larger than most stocks' entire monthly range.",
+gap:null,anchor:"No 12-month consensus captured",
+cav:"Q4 deliveries land in early January and are the nearest hard number. The merger optionality that supported the multiple is gone and will not return on a target price."},
+AMD:{m1:"−5.8% on 22 Dec, −5.4% on 7 Dec, −2 to −4% premarket on 9 Dec. Consistently the hardest hit of the three large AI chipmakers on China news.",
+gap:null,anchor:"No 12-month consensus captured",
+cav:"At roughly 28.4x forward earnings against a 18.2x peer median, it carries Nvidia's regulatory risk without Nvidia's discount. That asymmetry is the whole case."},
+TSM:{m1:"Moved with the group rather than on its own news, in a −1.7% to +3% band.",
+gap:null,anchor:"No 12-month consensus captured",
+cav:"Reports in mid-January with 2027 capex guidance — the earliest hard read on whether the whole AI buildout thesis holds."},
+MU:{m1:"Fell with the group on 7 Dec. Reported after the close on 17 Dec; the reaction is not captured here.",
+gap:null,anchor:"No 12-month consensus captured",
+cav:"At 3.9x forward earnings it was the cheapest of the twelve-company chip peer group on 7 Dec. Check the 17 December reaction before using anything on this card."},
+
+LLY:{m1:"−2.26% on 18 Dec when the FDA approved Novo's Glemway. Otherwise rose steadily on its own pipeline news through the month.",
+gap:"+32%",dir:"up",anchor:"Truist's 21 December target of $1,708, buy rating, against the $1,295.07 reference price",
+cav:"A second model puts fair value at $1,657, leaving it 21.8% below. Morningstar called the shares pricey on 8 December even while praising the pipeline. Already up 51.5% in six months, so this anchor assumes the news keeps arriving at the same rate."},
+NVO:{m1:"Glemway's 18 Dec approval was the catalyst; it moved Lilly 2.26% lower, which is the cleanest read on how the market scored it.",
+gap:null,anchor:"No 12-month consensus captured",
+cav:"Still behind in China, where Lilly's oral pill has launched and Novo's has not. The approval is real; the franchise is still catching up."},
+AZN:{m1:"Did not participate in the early-December biotech rally that lifted IBB and XBI about 4%, on its own disclosed trial setback.",
+gap:null,anchor:"No 12-month consensus captured",cav:"Sources do not specify which programme or how material the setback is. Verify before acting on the lean."},
+
+GE:{m1:"Rose with industrials into late December on commercial aerospace demand; −$6.01 on 15 Dec was its sharpest single move.",
+gap:null,anchor:"No 12-month consensus captured",
+cav:"Earns on flying hours through the aftermarket rather than on new orders, which is why it is the least cyclical name in this sector."},
+GEV:{m1:"Ran from $758.73 on 16 Dec to $817.16 on 21 Dec — a 7.7% move in four sessions. High-amplitude in both directions.",
+gap:"+46% / −24%",dir:"na",anchor:"Its own 12-month range: a high of $1,195.94 and a low of $617.11, against $817.16",
+cav:"That range is the honest answer for this stock — it has traded both ends within a year. JPMorgan seeing a bigger AI opportunity in power than in data centres is the thesis; the range is the risk."},
+BA:{m1:"A steady climb rather than a spike: $156.02 on 18 Dec, $161.02 on 22 Dec, $162.09 on 24 Dec.",
+gap:null,anchor:"No 12-month consensus captured",
+cav:"Monthly delivery figures land in early January — the fastest available confirmation or refutation of the delivery-pace story."},
+
+JPM:{m1:"−2.49% on the 9 Dec hike. Reports on 14 Jan, which will move the entire sector in one session.",
+gap:"+18.8%",dir:"up",anchor:"Recovery to its own 2026 high, from 15.8% below it",
+cav:"The smallest drawdown of the big six, so the smallest recovery gap. This is a scenario — what returning to the prior high would be worth — not a forecast that it will."},
+BAC:{m1:"−1.84% on the 9 Dec hike; at one point down more than 30% from its 2026 high.",
+gap:"+39%",dir:"up",anchor:"Recovery to its own 2026 high, from roughly 28.2% below it",
+cav:"Largest recovery gap after Goldman, and the weakest historical record of the big banks in a hiking cycle: −24.8% through 2022–23 while JPMorgan made +16.8%. A big gap because the market has reasons."},
+WFC:{m1:"−2.7% on the 9 Dec rate decision.",gap:"+23%",dir:"up",anchor:"Recovery to its own 2026 high, from 18.8% below it",
+cav:"Held up better than the group. A Wells Fargo analyst has argued bank stocks have corrected too much while being less positive on banks — read that split carefully."},
+GS:{m1:"−1.99% on the 9 Dec hike and −5.78% over the week to 23 Dec, the worst of the six.",
+gap:"+42%",dir:"up",anchor:"Recovery to its July 2026 high, from 29.6% below it",
+cav:"The widest earnings-to-price gap on this list: trailing net income up 33.0% and equities revenue up 72% in Q3, against a 30% drawdown. Cetera's CIO calls financials extremely attractive. The counter-argument is the 16bp curve, which no amount of trading revenue fixes."},
+MS:{m1:"−2.7% on the 9 Dec hike, among the steepest in the group.",gap:"+37%",dir:"up",anchor:"Recovery to its July 2026 record, from 26.8% below it",
+cav:"Trailing net income up 26.4%. Its chief US economist wants three more hikes to 4.75–5.00% while its wealth arm says the Fed has less left to do — the house cannot agree with itself, which is an argument for sizing down rather than picking a side."},
+C:{m1:"−2.33% on the 9 Dec hike, −3.42% over the week to 23 Dec.",gap:"+32%",dir:"up",anchor:"Recovery to its own 2026 high, from 24.2% below it",
+cav:"Trailing net income up 31.6%, second only to Goldman, with the smallest drawdown of the investment-banking-heavy names. Best ratio of earnings growth to derating in the group."},
+USB:{m1:"Moved with the regional index into its bear market. Huntington's 6.6% drop on 11 Dec after a claimed data theft shows how fast idiosyncratic risk hits regionals.",
+gap:null,anchor:"No 12-month consensus captured",
+cav:"Less fee income than the money-centre banks and no trading desk, so a flat curve bites harder here than at JPMorgan."},
+
+AMZN:{m1:"+7.7% on the Mastercard holiday data — the strongest reaction of any large retailer, and the only one set to end December higher.",
+gap:"+31% to +37%",dir:"up",anchor:"Consensus around $326.65, with one published target at $350, against roughly $273",
+cav:"Supported by AWS growth near 39% and management projecting over 40% cloud growth in 2027 and 2028. The anchor rests on the cloud line, not on the holiday data that drove December."},
+WMT:{m1:"+5.2% on the holiday data and still on course to finish December lower — the clearest example on this page of good news that was already priced.",
+gap:null,anchor:"No 12-month consensus captured",
+cav:"No earnings inside the 30-day window, which removes the main catalyst either way."},
+TGT:{m1:"+11% on the Mastercard data, the largest single-day retail move of the month — and still heading for a down December.",
+gap:null,anchor:"No 12-month consensus captured",cav:"The gap between that reaction and the monthly trend is the most informative thing here."},
+HD:{m1:"No specific December catalyst. Moves on mortgage rates rather than on company news.",
+gap:null,anchor:"No 12-month consensus captured",
+cav:"Of everything in retail, the most directly damaged by a January hike: housing turnover drives the business and rates drive turnover."},
+
+XOM:{m1:"−5.26% on 11 Dec as crude hit four-month lows, after −14.5% through November — and neither came from missing earnings.",
+gap:"+22.8%",dir:"up",anchor:"Recovery to its 30 October record close of $187.25, from $152.54",
+cav:"Read this one inverted. The gap exists because a war premium is unwinding, and the EIA now has Brent averaging $85 in 2027 against $96 in 2026 while the IEA sees a 2.5m b/d surplus. Exxon's own 2027 plan assumes the Strait of Hormuz stays fully open all year — the same assumption the glut forecasts rest on."},
+CVX:{m1:"−5.53% on 11 Dec, a steeper fall than Exxon on the same crude move.",
+gap:"−48%",dir:"dn",anchor:"Reversion from roughly 23x forward earnings to its own five-year average near 12x",
+cav:"The only outright negative anchor on this page, and it is a valuation observation rather than a target. Up 34.1% on the year with more leverage than Exxon — debt to capital of 14.09% against 9.84% — so more to give back if the glut thesis holds."},
+PSX:{m1:"Moves inversely to the producers above: falling crude cuts its input costs.",
+gap:null,anchor:"No 12-month consensus captured",
+cav:"Asian diesel premiums tripled as buyers secured 2027 supply while European refiners retreat. The one constructive setup in energy, and the natural pair against the XOM and CVX cards."}
+};
+
 const SEC=["All","Tech","Research","Industry","Banking","Retail","Sports","Energy"];
 const LEANS=[["all","All leans"],["bull","Bullish tilt"],["neut","Neutral"],["bear","Bearish tilt"]];
 let fSec="All",fLean="all",fSort="rank";
@@ -615,13 +737,14 @@ function dots(n){return '<span aria-hidden="true" style="color:#a7b8cc">'+"●".
 '</span><span aria-hidden="true" style="color:#39424f">'+"●".repeat(5-n)+'</span>';}
 
 function card(d,i){
-const id="b"+i;
+const id="b"+i,h=H[d.t];
 return `<article class="c ${d.lean}">
 <button class="ch" aria-expanded="false" aria-controls="${id}">
 <div class="mid">
 <div class="tk">${d.t}</div>
 <div class="nm">${esc(d.n)} · ${d.s} #${d.r}</div>
 ${d.px!=="n/a"?`<div class="px" style="margin-top:4px">${esc(d.px)}</div>`:""}
+${h&&h.gap?`<div class="hzmini ${h.dir==="up"?"up":h.dir==="dn"?"dn":""}">${esc(h.gap)} <span style="color:var(--faint);font-weight:400">to 12-mo anchor</span></div>`:""}
 </div>
 <div class="rt">
 <span class="pill ${d.lean}">${LBL[d.lean]}</span>
@@ -635,6 +758,20 @@ ${d.px!=="n/a"?`<div class="px" style="margin-top:4px">${esc(d.px)}</div>`:""}
 <ul>${d.cat.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
 <div class="lab">Read</div>
 <div style="color:#cdd6e2">${esc(d.note)}</div>
+${h?`<div class="hz">
+<div class="row">
+<div class="hd2">Short term · 1 month · observed sensitivity, not a forecast</div>
+<div style="color:#cdd6e2;font-size:13px">${esc(h.m1)}</div>
+</div>
+<div class="row">
+<div class="hd2">Long term · 12 months · gap to a named anchor</div>
+<div class="gap ${h.gap?(h.dir==="up"?"up":h.dir==="dn"?"dn":""):"na"}">${h.gap?esc(h.gap):"Not estimated"}</div>
+<div class="anc">${esc(h.anchor)}</div>
+<div class="cav">${esc(h.cav)}</div>
+</div></div>`:`<div class="hz"><div class="row">
+<div class="hd2">Horizons</div>
+<div style="color:var(--dim);font-size:13px">No anchor captured for this name, so no percentage is shown. Look up a current consensus target yourself rather than treating the blank as neutral.</div>
+</div></div>`}
 <div class="meta">
 <span class="tag${d.ev==="low"?" lo":""}">${d.ev==="high"?"Company-specific dated news":d.ev==="med"?"Mixed company and sector evidence":"Thin evidence — sector read-through"}</span>
 <span class="tag">Conviction ${d.conv}/5</span>
