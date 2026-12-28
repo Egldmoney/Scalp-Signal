@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News Signal — 30-Day Catalyst Tracker</title>
+<meta name="claude:search" content="A stock screening tool that tracks news-driven catalysts for 70 large-cap US stocks across seven sectors: tech, research, industry, banking, retail, sports and energy. Each stock shows a directional lean, a conviction rating, the actual news behind it and the dated events due in the next 30 days. Filter by sector, lean and conviction. Built from news published up to 28 December 2026, looking ahead to late January 2027. Similar to a sector catalyst calendar or a news-flow scorecard.">
+<style>
+:root{--bg:#0e1116;--card:#171c24;--card2:#1e242e;--line:#2a323e;--tx:#e8edf4;--dim:#8d99a9;--faint:#5e6977;--bull:#3ecf8e;--bear:#f2555a;--neut:#e0a33a;--acc:#6ba3f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.wrap:last-of-type{padding-bottom:64px}
+h1,h2,h3{line-height:1.2;margin:0}
+a{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{padding:28px 0 18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.hd h1{font-size:clamp(24px,5vw,36px);letter-spacing:-.02em}
+.hd .sub{color:var(--dim);margin-top:8px;max-width:70ch;font-size:14.5px}
+.stamp{display:inline-block;margin-top:14px;font-size:12px;color:var(--faint);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.warn{margin-top:16px;background:#1d1a12;border:1px solid #4a3c1a;border-left:3px solid var(--neut);border-radius:8px;padding:12px 14px;font-size:13.5px;color:#e4d7b4}
+.warn b{color:var(--neut)}
+.stale{margin-top:12px;border-radius:8px;padding:11px 14px;font-size:13.5px;border:1px solid}
+.stale.ok{background:#101a16;border-color:#214a37;color:#9fd9bd}
+.stale.old{background:#1f1113;border-color:#6b262c;color:#f4b0b3}
+</style>
+<div class="wrap">
+<header class="hd">
+<h1>News Signal</h1>
+<div class="sub">A 30-day catalyst tracker for the ten largest US names in seven sectors. Every lean below is derived from published news flow and the dated events falling before 28 January 2027 — not from price models, technicals or earnings estimates.</div>
+<span class="stamp">News through 28 Dec 2026 · horizon 28 Jan 2027 · 70 tickers</span>
+<div class="stale" id="stale"></div>
+<div class="warn"><b>Read this first.</b> News is priced in within minutes of publication. This tool does not predict prices and shows no price targets — a "lean" here means the news flow and scheduled events tilt the next month in one direction, which is a very different and much weaker claim. Conviction ratings measure how much evidence sits behind each call, not how likely it is to pay. Not investment advice.</div>
+</header>
+</div>
+
+<style>
+.macro{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:22px}
+.macro h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin-bottom:14px}
+.cal{display:grid;gap:9px}
+.ev{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:baseline;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.ev:last-child{border-bottom:0;padding-bottom:0}
+.ev .d{font-variant-numeric:tabular-nums;font-weight:650;font-size:13px;color:var(--acc)}
+.ev .t{font-size:13.5px}
+.ev .t small{display:block;color:var(--dim);font-size:12.5px;margin-top:2px}
+.regime{margin-top:16px;padding-top:15px;border-top:1px solid var(--line);font-size:13.5px;color:var(--dim)}
+.regime b{color:var(--tx)}
+</style>
+<div class="wrap">
+<section class="macro">
+<h2>The 30 days ahead</h2>
+<div class="cal">
+<div class="ev"><span class="d">8 Jan</span><span class="t">US jobs report<small>First labour read of 2027. Feeds directly into the Fed decision three weeks later.</small></span></div>
+<div class="ev"><span class="d">10 Jan</span><span class="t">Trade deadline<small>Partly defused: the US–China truce was extended six months to 10 July 2027 on 23 Dec.</small></span></div>
+<div class="ev"><span class="d">13 Jan</span><span class="t">US consumer prices<small>Inflation ran hot for three straight months through October. The single biggest swing factor this month.</small></span></div>
+<div class="ev"><span class="d">14 Jan</span><span class="t">JPMorgan opens Q4 bank earnings<small>Sets the tone for every financial on this list. Peers follow across the week.</small></span></div>
+<div class="ev"><span class="d">26–27 Jan</span><span class="t">Federal Reserve decision<small>A 25bp <b>hike</b> is roughly 80% priced, which would take the range to 4.25–4.50%. The Fed already hiked on 9 Dec.</small></span></div>
+<div class="ev"><span class="d">late Jan</span><span class="t">Megacap Q4 earnings<small>Most of the Magnificent Seven report in the final week of January.</small></span></div>
+</div>
+<div class="regime"><b>Regime:</b> this is a rate-<em>hiking</em> market with sticky inflation, not a cutting one. The Fed raised to 4.00–4.25% on 9 December in a unanimous vote, with a dot plot pointing to 4.6% by end-2027. Strategists describe the tape as rotational, with leadership shifting beneath a calm index — which is precisely the regime where a sector-level tracker beats an index view.</div>
+</section>
+</div>
+
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.ctl .grp{display:flex;flex-wrap:wrap;gap:6px}
+button.f{background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:7px 13px;font-size:13px;font-family:inherit;cursor:pointer}
+button.f:hover{border-color:#3d4858;color:var(--tx)}
+button.f[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#0b1119;font-weight:600}
+.count{color:var(--faint);font-size:12.5px;margin:4px 0 18px}
+select.f{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:999px;padding:7px 11px;font-size:13px;font-family:inherit}
+</style>
+<div class="wrap">
+<div class="ctl"><div class="grp" id="secF"></div></div>
+<div class="ctl">
+<div class="grp" id="leanF"></div>
+<select class="f" id="sortS" aria-label="Sort by">
+<option value="rank">Sort: sector rank</option>
+<option value="conv">Sort: conviction</option>
+<option value="lean">Sort: lean</option>
+</select>
+</div>
+<div class="count" id="count"></div>
+<div id="grid"></div>
+</div>
+
+<style>
+#grid{display:grid;gap:12px}
+@media(min-width:760px){#grid{grid-template-columns:1fr 1fr}}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.c.bull{border-left:3px solid var(--bull)}
+.c.bear{border-left:3px solid var(--bear)}
+.c.neut{border-left:3px solid var(--neut)}
+.ch{display:flex;gap:12px;align-items:flex-start;padding:14px 15px;cursor:pointer;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left}
+.ch:hover{background:var(--card2)}
+.tk{font-weight:700;font-size:16px;letter-spacing:-.01em}
+.nm{color:var(--dim);font-size:12.5px;margin-top:1px}
+.ch .mid{flex:1;min-width:0}
+.pill{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:5px;white-space:nowrap}
+.pill.bull{background:rgba(62,207,142,.14);color:var(--bull)}
+.pill.bear{background:rgba(242,85,90,.14);color:var(--bear)}
+.pill.neut{background:rgba(224,163,58,.14);color:var(--neut)}
+.rt{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.conv{font-size:11px;color:var(--faint);letter-spacing:1px}
+.body{padding:0 15px 15px;border-top:1px solid var(--line);font-size:13.5px}
+.body[hidden]{display:none}
+.lab{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--faint);margin:14px 0 5px;font-weight:650}
+.body ul{margin:0;padding-left:17px}
+.body li{margin-bottom:5px;color:#cdd6e2}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+.tag{font-size:11px;color:var(--dim);background:var(--card2);border:1px solid var(--line);border-radius:5px;padding:3px 8px}
+.tag.lo{color:var(--neut);border-color:#4a3c1a}
+.px{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+</style>
+
+<style>
+.meth{margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.meth h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin-bottom:12px}
+.meth p{margin:0 0 12px;font-size:13.5px;color:#cdd6e2}
+.meth h3{font-size:13.5px;margin:18px 0 7px}
+.meth code{background:var(--card2);padding:1px 5px;border-radius:4px;font-size:12.5px}
+.meth ul{padding-left:18px;font-size:13.5px;color:#cdd6e2}
+.meth li{margin-bottom:6px}
+.src{margin-top:28px;font-size:12.5px;color:var(--faint);border-top:1px solid var(--line);padding-top:16px}
+</style>
+<div class="wrap">
+<section class="meth">
+<h2>How a lean is built</h2>
+<p>Three inputs, all visible on every card. Nothing is fitted to price history, because a news-only brief gives no price history to fit to.</p>
+<h3>1. News tilt</h3>
+<p>Direction of the concrete, dated news flow in the four weeks to 28 December — approvals, guidance, legislation, legal filings, data. Rumour, analyst opinion and price-target changes carry no weight.</p>
+<h3>2. Rate sensitivity</h3>
+<p>How a January hike cuts. Long-duration growth and anything financed by borrowing sit on the wrong side; a flat curve hurts banks regardless of their earnings.</p>
+<h3>3. Scheduled catalyst</h3>
+<p>A dated binary event inside the window widens the range of outcomes. It does not change the direction of the lean — it lowers the conviction behind it.</p>
+<h3>Conviction, honestly</h3>
+<p><code>●●●●●</code> means the evidence is specific, dated and company-level. <code>●●○○○</code> means the call rests on sector read-through and nothing more. Low-evidence names are tagged <span class="tag lo">thin evidence</span> on the card rather than quietly padded out. Twenty-odd names on this list have genuinely thin December news flow, and saying so is more useful than inventing a story for them.</p>
+<h3>What this cannot do</h3>
+<ul>
+<li><b>It cannot beat the market on public news.</b> Everything here was published and absorbed before you read it. The edge, if any, is in organisation and the calendar — not in the information.</li>
+<li><b>It has no prices in it.</b> Where a quote appears it is a dated reference point from a cited article, not a live feed and not a target.</li>
+<li><b>It cannot see positioning or expectations.</b> A stock can fall on good news that was not good enough. Several cards below are examples of exactly that.</li>
+<li><b>It goes stale fast.</b> A single Fed surprise on 27 January rewrites most of the banking and tech section at once.</li>
+</ul>
+</section>
+<div class="src">
+Built from news published to 28 Dec 2026. Primary reporting drawn from Schwab's 2027 outlook, Vantage Markets, Reuters/Yahoo Finance, Benzinga, Investing.com, The Motley Fool, 24/7 Wall St, Chip Dispatch, BioSpace, Morningstar, Oilprice.com, Mastercard SpendingPulse coverage, the National Retail Federation forecast, MarketBeat screens and FTSE Russell's December 2026 reconstitution. Rankings follow market capitalisation at the most recent date each source gives.
+</div>
+</div>
+
+<script>
+const D=[
+// ---------------- TECH ----------------
+{s:"Tech",r:1,t:"NVDA",n:"Nvidia",lean:"bear",conv:5,px:"~$134.93 (22 Dec)",
+dr:["Congress passed the Export Controls Modernization Act on 22 Dec — unanimous in the Senate, 331–0 in the House — extending restrictions to cloud computing and chipmaking equipment. NVDA fell 5% on the vote.",
+"Filed a late-filing notice for its 10-Q on 4 Dec: its first late quarterly report since 2006. Shares then fell four sessions straight for a cumulative 16%.",
+"S&P cut Nvidia in the week to 24 Dec. The stock hit its lowest close since May 2025 on 15 December and is down roughly 9% over the month.",
+"Trades near 9.1x forward earnings as of the 7 Dec close, against a 12-company peer median around 18.2 — the bear case is now partly in the price."],
+cat:["Q4 earnings expected late Jan","Resolution of the delayed 10-Q filing"],
+ev:"high",note:"The cheapest megacap on the list for a reason: this is a governance and regulatory story, not a demand story. A clean 10-Q is the single thing most likely to flip the lean."},
+{s:"Tech",r:2,t:"AAPL",n:"Apple",lean:"neut",conv:3,px:"~$349.46 (7 Dec)",
+dr:["Up roughly 24.7% year to date as of 18 Dec — the best Magnificent Seven performer of 2026 and the largest US company at $5.03tn on FTSE Russell's October rank date.",
+"Rose 26.3% between the April and October ranking dates, driven by iPhone upgrades and Services rather than AI capex.",
+"Closed the week to 24 Dec higher alongside the other megacaps on the US–China truce extension."],
+cat:["Fiscal Q1 earnings late Jan","Any DOJ remedy barring Google's default search payments would hit Apple's Services line"],
+ev:"med",note:"The one megacap whose 2026 was driven by hardware demand rather than AI spending, which makes it the least exposed to an AI-capex derating and the most exposed to the consumer. Little December news either way."},
+{s:"Tech",r:3,t:"MSFT",n:"Microsoft",lean:"neut",conv:3,px:"~$460 (24 Dec)",
+dr:["Down about 2.7% year to date and 6.6% over the past month — roughly 17% below its 2026 peak as of 21 Dec.",
+"Rose 1.4% on 24 Dec in the megacap bounce that followed the trade-truce extension.",
+"Azure and AI infrastructure remain the narrative, which is also the exposure: higher rates raise the cost of the data-centre buildout."],
+cat:["Fiscal Q2 earnings late Jan — Azure growth and capex guidance"],
+ev:"med",note:"Red for the year while the index rose. The AI capex that drove the multiple is now the thing the market is charging it for."},
+{s:"Tech",r:4,t:"GOOGL",n:"Alphabet",lean:"bear",conv:5,px:"~$262–292 (Dec)",
+dr:["Fell 26.2% between the April and October rank dates, dropping from second to fourth largest US company — the worst reversal in the top ten.",
+"Nearly 40 House Democrats wrote to the DOJ and FTC on 1 Dec seeking an investigation into alleged antitrust 'tying' of AI features to Search.",
+"DOJ remedy proposals include forced divestiture of Chrome and Android and a ban on default-search payments to partners such as Apple.",
+"A securities-fraud class action over alleged misrepresentation of Gemini 3.5 Pro progress; the EU's €4.1bn Android fine was made final and DMA orders require opening 11 Android features.",
+"A federal suit filed in Texas by parents from eight states seeks to strip Gemini from classroom products."],
+cat:["Q4 earnings late Jan","Any DOJ remedy ruling","FTC/DOJ response to the congressional letter"],
+ev:"high",note:"The densest negative news flow on the entire list. One analysis argues the real risk is capital intensity rather than antitrust — but with this many open legal fronts, the month has more ways to go wrong than right."},
+{s:"Tech",r:5,t:"META",n:"Meta Platforms",lean:"bull",conv:4,px:"$730.22 (23 Dec)",
+dr:["Up 15.3% in December from its 30 Nov close and roughly 30.5% over the past month — on pace for its best December since 2013, needing a close above $736 on 31 Dec for the record.",
+"The rally is built on Muse, its personal AI agent, launched across platforms on 7 Dec.",
+"Up about 12.6% year to date and the standout performer in a month when most of the Magnificent Seven fell."],
+cat:["Q4 earnings late Jan — the cost line is the risk"],
+ev:"high",note:"The only megacap with unambiguously positive December news flow. The caveat is in the same reporting: a rally on one product launch against a cost bill that keeps growing. A 30% month is a high bar to extend."},
+{s:"Tech",r:6,t:"AVGO",n:"Broadcom",lean:"bull",conv:5,px:"$397.26 (late Dec)",
+dr:["Q4 FY2026 revenue of $35.44bn reported 9 Dec, up 96.7% year on year, with AI semiconductor revenue nearly tripling to $22.3bn on 245% growth.",
+"CEO Hock Tan lifted FY2027 AI revenue guidance to $125bn. Michael Burry has called the stock a buy, arguing Nvidia's weakness accelerates custom-silicon demand.",
+"Shares gained 32% in a month while Nvidia fell 9% — a clean divergence inside the same sector.",
+"Rose on 22 Dec's export-control vote by less than peers fell (−2.71%), suggesting the market sees custom silicon as less China-exposed."],
+cat:["No scheduled report inside the window — just reported"],
+ev:"high",note:"The clearest positive catalyst set in tech. One flag worth carrying: residual value guarantee exposure is expected to reach about $50bn by end-FY2027, up from $1.5bn. That is a large, fast-growing off-balance-sheet number."},
+{s:"Tech",r:7,t:"TSLA",n:"Tesla",lean:"bear",conv:4,px:"~$363.56 (16 Dec)",
+dr:["Tesla and SpaceX terminated merger talks on 7 Dec, sending the stock down 10.36% in a single session to $368.12.",
+"Down about 10.1% year to date, though up 2.2% over the past month off the merger-collapse low.",
+"Delivered the first Cybercab to a private customer in the week to 24 Dec — the one concrete positive in the month.",
+"Slipped 0.1% on 24 Dec while every other megacap rose on the trade-truce news."],
+cat:["Q4 deliveries in early Jan","Q4 earnings late Jan"],
+ev:"high",note:"The SpaceX merger was being priced as optionality and that optionality is gone. Q4 deliveries land early in the window and are the nearest hard number."},
+{s:"Tech",r:8,t:"AMD",n:"Advanced Micro Devices",lean:"bear",conv:4,px:"~$475.64 (22 Dec)",
+dr:["Fell 5.80% on 22 Dec's export-control vote — the steepest drop of the three large AI chipmakers, and a 6% fall on the day.",
+"Fell about 5.4% on 7 Dec amid renewed scrutiny of semiconductor exports to China, and 2–4% premarket on 9 Dec as congressional scrutiny of Nvidia spread across the group.",
+"Analysts have warned that export controls applied to Nvidia are likely to extend to AMD and Broadcom.",
+"Unlike Nvidia, no valuation cushion: around 28.4x forward earnings against the peer median of 18.2."],
+cat:["Q4 earnings late Jan"],
+ev:"high",note:"Carries Nvidia's regulatory risk without Nvidia's discount. That combination is why it sits as the weaker of the two."},
+{s:"Tech",r:9,t:"TSM",n:"Taiwan Semiconductor",lean:"neut",conv:3,px:"~$372.00 (Dec)",
+dr:["The Export Controls Modernization Act extends restrictions to semiconductor manufacturing equipment, which touches the foundry layer directly.",
+"Moved with the group through December's selloff and the subsequent rebound rather than on company-specific news.",
+"The US–China truce extension to 10 July 2027 removes one near-term escalation path."],
+cat:["Q4 results and 2027 capex guidance in mid-Jan — one of the earliest hard datapoints in the window"],
+ev:"med",note:"Reports early and guides on capex, which makes it the sector's read-through for everyone else. Thin company-specific news in December, hence the neutral stance."},
+{s:"Tech",r:10,t:"MU",n:"Micron",lean:"neut",conv:3,px:"n/a",
+dr:["Reported after the close on 17 Dec — inside the news window but the reaction is not captured in the sources here.",
+"Traded at 3.9x forward earnings as of the 7 Dec close, the cheapest name in the twelve-company semiconductor peer group.",
+"Fell with the group on 7 Dec as China export scrutiny hit memory alongside logic."],
+cat:["None scheduled — just reported"],
+ev:"low",note:"Flagged deliberately: the 17 December print is the most important recent fact about this stock and I do not have the market's response to it. Check that reaction before using anything on this card."},
+
+// ---------------- RESEARCH ----------------
+{s:"Research",r:1,t:"LLY",n:"Eli Lilly",lean:"bull",conv:5,px:"$1,295.07 (18 Dec)",
+dr:["Retatrutide became the first therapy to beat Zepbound head-to-head in Phase 3: 25.7% weight loss versus 20.3%, announced 7 Dec. Filing planned for 2027.",
+"Raised the dividend 15% and added $30bn to the buyback on 7 Dec.",
+"Launched an oral GLP-1 weight-loss pill in China ahead of Novo — a first for any drugmaker in the world's second-largest pharma market. The European Commission approved Foundayo for weight management and type 2 diabetes on 16 Dec.",
+"Up 51.5% between the April and October rank dates, the largest gain in the US top ten, with market cap at roughly $1.18–1.33tn.",
+"Truist raised its target to $1,708 from $1,612 on 21 Dec, maintaining buy."],
+cat:["Q4 earnings early Feb — just outside the window","Further regulatory decisions on Foundayo in international markets"],
+ev:"high",note:"The strongest fundamental news flow anywhere on this list. The honest counterweight: Morningstar called the shares pricey on 8 Dec even while praising the pipeline, and a stock up 51% in six months needs the news to keep arriving."},
+{s:"Research",r:2,t:"NVO",n:"Novo Nordisk",lean:"bull",conv:4,px:"n/a",
+dr:["The FDA approved Glemway on 18 Dec — the first weight-loss treatment pairing a GLP-1 with an amylin analogue. The REDEFINE programme showed about 23% weight loss at 68 weeks versus 2.3% on placebo.",
+"Reuters framed the approval as Novo's bid to win back share lost to Lilly, with the launch aimed partly at cash-paying patients.",
+"Lilly fell 2.26% on the approval, which is the market scoring it as a genuine competitive event rather than a formality.",
+"Still behind in China: its oral Wegovy has not been approved there while Lilly's pill has launched."],
+cat:["Glemway launch execution and early pricing signals","Q4 results early Feb"],
+ev:"high",note:"A real approval with real data, and the first thing in a year to move Lilly's stock down on a competitor's news. The lean is bullish on the catalyst, not on the franchise — Novo is still the one playing catch-up."},
+{s:"Research",r:3,t:"JNJ",n:"Johnson & Johnson",lean:"neut",conv:2,px:"n/a",
+dr:["No company-specific December news flow captured in these sources.",
+"Defensive pharma is one of the places a rotational, rate-hiking tape tends to favour relative to long-duration growth."],
+cat:["Q4 earnings mid-to-late Jan"],
+ev:"low",note:"Thin evidence. The lean here is a sector read-through and should be treated as a placeholder with an earnings date attached, not a call."},
+{s:"Research",r:4,t:"ABBV",n:"AbbVie",lean:"neut",conv:2,px:"n/a",
+dr:["No company-specific December news flow captured in these sources."],
+cat:["Q4 earnings late Jan"],
+ev:"low",note:"Thin evidence — listed for completeness of the sector's top ten, not because the news supports a view."},
+{s:"Research",r:5,t:"MRK",n:"Merck",lean:"neut",conv:3,px:"n/a",
+dr:["Keytruda was displaced as the world's best-selling drug by Lilly's tirzepatide last year — the structural overhang on this name.",
+"No fresh company-specific December catalyst captured in these sources."],
+cat:["Q4 earnings early Feb","Keytruda patent-cliff commentary"],
+ev:"low",note:"The loss of the top-selling-drug crown is the fact that matters and it is already well known. Nothing new in the window."},
+{s:"Research",r:6,t:"AZN",n:"AstraZeneca",lean:"bear",conv:3,px:"n/a",
+dr:["Detailed a trial setback in early December, disclosed in the same week as Lilly's Inluriyo survival readout.",
+"Biotech as a group opened December strongly, with IBB and XBI each up about 4% while SPY and DIA finished nearly flat — AZN did not participate on its own news."],
+cat:["Q4 results early Feb"],
+ev:"med",note:"A disclosed setback against a sector that was rallying. Modest conviction because the sources do not specify which programme or how material."},
+{s:"Research",r:7,t:"PFE",n:"Pfizer",lean:"neut",conv:2,px:"n/a",
+dr:["No company-specific December news flow captured in these sources."],
+cat:["Q4 earnings late Jan or early Feb"],
+ev:"low",note:"Thin evidence."},
+{s:"Research",r:8,t:"AMGN",n:"Amgen",lean:"neut",conv:2,px:"n/a",
+dr:["No company-specific December news flow captured in these sources.",
+"Carries obesity-pipeline exposure, which means it trades on Lilly and Novo readouts as much as its own."],
+cat:["Q4 earnings early Feb"],
+ev:"low",note:"Thin evidence. Watch it as a derivative of the GLP-1 news flow rather than on its own catalysts."},
+{s:"Research",r:9,t:"NVS",n:"Novartis",lean:"neut",conv:2,px:"n/a",
+dr:["No company-specific December news flow captured in these sources."],
+cat:["Q4 results late Jan or early Feb"],
+ev:"low",note:"Thin evidence."},
+{s:"Research",r:10,t:"VRTX",n:"Vertex Pharmaceuticals",lean:"neut",conv:2,px:"n/a",
+dr:["No company-specific December news flow captured in these sources.",
+"Biotech ETFs IBB and XBI each gained about 4% in early December against a flat broad market, so the sector tape was supportive."],
+cat:["Q4 earnings early Feb"],
+ev:"low",note:"Thin evidence, supportive sector tape. One to replace with a real catalyst name if you want conviction in this slot — the December biotech calendar had specific FDA dates on smaller caps."},
+
+// ---------------- INDUSTRY ----------------
+{s:"Industry",r:1,t:"GE",n:"GE Aerospace",lean:"bull",conv:4,px:"~$340.18 (14 Dec)",
+dr:["The largest US industrials company at roughly $345bn, and with RTX makes up about 38% of the aerospace and defence ETF ITA.",
+"Rose on 24 Dec alongside Caterpillar and Boeing as industrials firmed on commercial aerospace demand.",
+"Commercial aftermarket is the earnings engine, and the delivery pace across commercial aerospace is described as firming.",
+"Appeared repeatedly on high-dollar-volume industrial screens through December — the money is paying attention."],
+cat:["Q4 earnings late Jan"],
+ev:"med",note:"The aftermarket model is the attraction: it earns on flying hours rather than on new orders, which makes it less cyclical than the rest of this sector in a hiking cycle."},
+{s:"Industry",r:2,t:"CAT",n:"Caterpillar",lean:"neut",conv:3,px:"n/a",
+dr:["Second-largest US industrial. Rose on 24 Dec in the broad industrial lift.",
+"Consistently among the highest dollar-volume industrial names through December.",
+"Directly exposed to the thing the Fed is doing: construction and equipment demand is rate-sensitive, and the dot plot points to 4.6% by end-2027."],
+cat:["Q4 earnings late Jan"],
+ev:"med",note:"The cleanest rate-sensitivity expression in the sector. Strong tape, wrong macro — which is why this sits neutral rather than bullish."},
+{s:"Industry",r:3,t:"RTX",n:"RTX Corp",lean:"neut",conv:3,px:"~$198.84",
+dr:["With GE Aerospace makes up about 38% of ITA, so it trades as much on commercial aerospace as on defence.",
+"Defence stocks did not rally on the Havana strikes — the market is treating the Cuba action as contained. ITA sat at $75.62 on 28 Dec, below its $85.53 52-week high."],
+cat:["Q4 earnings late Jan","Escalation signal: ITA moving more than 3% in a day"],
+ev:"med",note:"A geopolitical event that produced no defence rally is itself the signal. The named escalation tripwire is worth watching — it is a cleaner read than any individual defence print."},
+{s:"Industry",r:4,t:"BA",n:"Boeing",lean:"bull",conv:4,px:"$162.09 (24 Dec)",
+dr:["Climbed through late December: $156.02 on 18 Dec, $161.02 on 22 Dec, $162.09 on 24 Dec — a steady advance, not a spike.",
+"Tracking renewed momentum across commercial and defence manufacturing, with a firmer delivery pace on jetliners.",
+"Defence, space and services work is broadening the revenue base beyond single-aisle jets."],
+cat:["Q4 earnings late Jan","Monthly delivery figures in early Jan"],
+ev:"med",note:"Three consecutive dated price points moving the same way on consistent delivery news. Monthly deliveries land early in the window and are the fastest confirmation or refutation available."},
+{s:"Industry",r:5,t:"GEV",n:"GE Vernova",lean:"bull",conv:4,px:"$817.16 (21 Dec)",
+dr:["Ran from $758.73 on 16 Dec to $817.16 on 21 Dec, against a 12-month range of $617.11 to $1,195.94.",
+"JPMorgan sees a bigger AI opportunity in power than in data centres — the thesis that puts electricity generation upstream of the AI trade.",
+"Among the highest dollar-volume industrials every week in December."],
+cat:["Q4 earnings late Jan"],
+ev:"med",note:"The most interesting structural idea in this sector: if AI compute is constrained by power rather than chips, the generation layer captures value the chipmakers cannot. Volatile — note the range — but the narrative is strengthening while the chip narrative weakens."},
+{s:"Industry",r:6,t:"HON",n:"Honeywell",lean:"neut",conv:2,px:"~$223.80",
+dr:["No company-specific December news flow captured in these sources."],
+cat:["Q4 earnings late Jan"],
+ev:"low",note:"Thin evidence."},
+{s:"Industry",r:7,t:"UNP",n:"Union Pacific",lean:"neut",conv:2,px:"n/a",
+dr:["No company-specific December news flow captured in these sources.",
+"Rail volumes are a direct read on goods activity, and holiday goods spending came in strong."],
+cat:["Q4 earnings late Jan"],
+ev:"low",note:"Thin evidence, mildly supportive macro from the retail data."},
+{s:"Industry",r:8,t:"LMT",n:"Lockheed Martin",lean:"neut",conv:3,px:"n/a",
+dr:["Carries a 5.1% weight in ITA — a pure prime, so less diluted by commercial aerospace than GE or RTX.",
+"Did not rally on the Havana strikes, which the market read as a contained one-off."],
+cat:["Q4 earnings late Jan"],
+ev:"med",note:"Pure defence exposure at a moment when a live military action failed to move defence stocks. That tells you the sector is trading on budgets, not headlines."},
+{s:"Industry",r:9,t:"DE",n:"Deere",lean:"neut",conv:2,px:"n/a",
+dr:["No company-specific December news flow captured in these sources.",
+"Equipment financing is rate-exposed, and the Fed is hiking."],
+cat:["Fiscal Q1 earnings in Feb — outside the window"],
+ev:"low",note:"Thin evidence and no catalyst inside the 30 days."},
+{s:"Industry",r:10,t:"NOC",n:"Northrop Grumman",lean:"neut",conv:2,px:"n/a",
+dr:["Holds a 4.9% weight in ITA. Did not rally on the Cuba strikes.",
+"No company-specific December news flow captured in these sources."],
+cat:["Q4 earnings late Jan"],
+ev:"low",note:"Thin evidence — same contained-geopolitics read as the other primes."},
+
+// ---------------- BANKING ----------------
+{s:"Banking",r:1,t:"JPM",n:"JPMorgan Chase",lean:"neut",conv:5,px:"~$300 (Nov ref)",
+dr:["Opens Q4 bank earnings on 14 Jan and sets the tone for the whole sector — the single most consequential date in this list after the Fed.",
+"The best performer of the six big banks in the week to 23 Dec with a 0.51% gain, and the least damaged: 15.8% below its 2026 peak against Goldman's 29.6%.",
+"The Fed's 9 Dec hike to 4.00–4.25% knocked JPM down 2.49% on the day and pushed eight major US bank stocks into bear-market territory.",
+"The KBW Nasdaq Bank Index fell more than 20% from its August peak."],
+cat:["Q4 earnings 14 Jan","Fed decision 26–27 Jan"],
+ev:"high",note:"Neutral is the honest call on the best house in a sector the market has repriced hard. It reports first, so it will resolve the sector's direction before most of these names move — which makes it the one to watch rather than the one to position in."},
+{s:"Banking",r:2,t:"BAC",n:"Bank of America",lean:"bear",conv:4,px:"~$46.11 (Nov ref)",
+dr:["Down roughly 28–30% from its 2026 high — among the worst in the group, and at one point down more than 30%.",
+"Fell 1.84% on the 9 Dec hike as eight large banks entered bear markets.",
+"The 2s10s spread sat near 16 basis points after the hike. A flat curve compresses net interest margin, which is the core of this bank's earnings model.",
+"Historically the weakest of the big banks in a hiking cycle: −24.8% through 2022–2023 against JPMorgan's +16.8%."],
+cat:["Q4 earnings mid-Jan","Fed decision 26–27 Jan"],
+ev:"high",note:"The most deposit-franchise-dependent of the big banks, which is an asset when the curve is steep and a liability at 16 basis points. The historical hiking-cycle record here is genuinely poor and worth more than the valuation argument."},
+{s:"Banking",r:3,t:"WFC",n:"Wells Fargo",lean:"neut",conv:4,px:"n/a",
+dr:["The least damaged after JPMorgan: 18.8% below its 2026 peak, against 24–30% for the rest.",
+"Fell 2.7% on the 9 Dec rate decision.",
+"A Wells Fargo bank analyst has argued bank stocks have corrected too much and is less positive on banks — a notably mixed message from inside the house."],
+cat:["Q4 earnings mid-Jan","Fed decision 26–27 Jan"],
+ev:"med",note:"Held up better than the group through the derating. Less investment-banking beta than Goldman or Morgan Stanley, which cuts both ways in a month when trading revenue is what has been working."},
+{s:"Banking",r:4,t:"GS",n:"Goldman Sachs",lean:"neut",conv:5,px:"~$814.51 (Nov ref)",
+dr:["The widest gap on this list between earnings and price: trailing-year net income rose 33.0% — the best of the big six — while the stock sits 29.6% to 31% below its July high.",
+"Equities revenue jumped 72% in the third quarter.",
+"Lost 5.78% in the week to 23 Dec, the worst of the six, and slipped 1.99% on the 9 Dec hike.",
+"Goldman's own economists expect another hike in March 2027 for a peak of 4.25–4.50%; its chief US economist's hawkish path and its wealth arm's softer view are openly split."],
+cat:["Q4 earnings mid-Jan","Fed decision 26–27 Jan"],
+ev:"high",note:"Earnings up a third, stock down a third. Cetera's CIO calls financials extremely attractive on valuation. Neutral rather than bullish because the thing that drove those earnings — volatility and trading — is exactly what a hiking Fed keeps producing, and the market is still refusing to pay for it. A 14 January tone-setter from JPMorgan resolves this one."},
+{s:"Banking",r:5,t:"MS",n:"Morgan Stanley",lean:"neut",conv:4,px:"n/a",
+dr:["Down 26.8% to 30% from its July record while trailing-year net income rose 26.4%.",
+"Fell 2.7% on the 9 Dec hike — among the steepest in the group.",
+"Its chief US economist says the Fed needs three more hikes to 4.75–5.00%; its wealth arm publicly disagrees, saying tighter financial conditions are cooling inflation and the Fed has less left to do.",
+"Its equity team targets 8,700 on the S&P 500 for 2027 with a 'maximum overweight' on global equities — while its own real estate desk leans the other way."],
+cat:["Q4 earnings mid-Jan","Fed decision 26–27 Jan"],
+ev:"med",note:"Worth noting for its own sake: this firm cannot agree with itself on the rate path. When the house with the best information is openly split, that is a reasonable argument for sizing down rather than picking a side."},
+{s:"Banking",r:6,t:"C",n:"Citigroup",lean:"neut",conv:4,px:"~$108.27 (Nov ref)",
+dr:["Trailing-year net income rose 31.6%, second only to Goldman, while the stock sits 24.2% below its 2026 high — the smallest drawdown among the investment-banking-heavy names.",
+"Fell 2.33% on the 9 Dec hike and 3.42% in the week to 23 Dec.",
+"Rose 65.8% in the prior comparison year — the best of the big six — which is part of why the 2026 giveback looks severe."],
+cat:["Q4 earnings mid-Jan","Fed decision 26–27 Jan"],
+ev:"med",note:"The best earnings-growth-to-drawdown ratio in the group after Goldman. Same caveat as the rest of the sector: a 16bp curve is the binding constraint, not the earnings."},
+{s:"Banking",r:7,t:"SCHW",n:"Charles Schwab",lean:"neut",conv:2,px:"n/a",
+dr:["No company-specific December news flow captured in these sources.",
+"Rate-sensitive through client cash balances and in the same KBW index that fell more than 20% from its August peak."],
+cat:["Q4 earnings mid-Jan","Fed decision 26–27 Jan"],
+ev:"low",note:"Thin evidence. Different rate mechanics from the lenders — higher rates can help spread revenue but accelerate cash sorting."},
+{s:"Banking",r:8,t:"USB",n:"U.S. Bancorp",lean:"bear",conv:3,px:"n/a",
+dr:["The KBW Regional Bank Index entered a bear market alongside the large-cap index, falling more than 20% from its summer 2026 high.",
+"Regional banks face a specific tug of war: a moribund housing market on one side, rate moves on the other.",
+"Huntington fell 6.6% on 11 Dec after hackers claimed a data theft — a reminder that idiosyncratic cyber risk is live across the regionals."],
+cat:["Q4 earnings mid-Jan","Fed decision 26–27 Jan"],
+ev:"med",note:"Regionals have less fee income to offset margin compression than the money-centre banks, and no trading desk at all. That makes the flat curve a sharper problem here than at JPMorgan."},
+{s:"Banking",r:9,t:"PNC",n:"PNC Financial",lean:"bear",conv:3,px:"n/a",
+dr:["In the KBW Regional Bank Index, which is in a bear market after a 20%-plus drop from its summer high.",
+"Commercial real estate exposure sits against a hiking Fed and a dot plot at 4.6% for end-2027."],
+cat:["Q4 earnings mid-Jan","Fed decision 26–27 Jan"],
+ev:"med",note:"Same structural problem as USB: margin-dependent, fee-light, and credit-exposed to the part of the economy rate rises hit first."},
+{s:"Banking",r:10,t:"TFC",n:"Truist Financial",lean:"bear",conv:2,px:"n/a",
+dr:["Regional bank inside the KBW index bear market.",
+"No company-specific December news flow captured in these sources."],
+cat:["Q4 earnings mid-Jan","Fed decision 26–27 Jan"],
+ev:"low",note:"Thin company evidence; the lean is a regional-sector read-through and should be treated as such."},
+
+// ---------------- RETAIL ----------------
+{s:"Retail",r:1,t:"AMZN",n:"Amazon",lean:"bull",conv:5,px:"~$273.45 (23 Dec)",
+dr:["The only major retailer set to end December higher — its second consecutive monthly gain — while Walmart, Costco and Target are all on course to finish the month down.",
+"Gained 7.7% on the Mastercard holiday data, the strongest reaction among large retailers.",
+"E-commerce rose 13.7% year on year from 1 Nov to 20 Dec against just 2.9% for in-store, and electronics and software surged 18.4% — Amazon is positioned in all three.",
+"Black Friday online spending hit a record $13.1bn, up 11%, with digital retail sales up 11% overall.",
+"Announced the Beaver Valley nuclear arrangement in the week to 24 Dec, addressing the power constraint on AWS."],
+cat:["Q4 earnings late Jan — AWS growth and Q4 net sales guidance"],
+ev:"high",note:"The cleanest alignment of news and positioning on this list: the spending data favoured exactly the channel Amazon dominates, and the stock is the only one in the sector the market has rewarded for it. Cited as leading Walmart on both valuation and e-commerce growth."},
+{s:"Retail",r:2,t:"WMT",n:"Walmart",lean:"neut",conv:4,px:"~$123.40 (23 Dec)",
+dr:["Rose 5.2% on the holiday sales data but is on course to end December lower — good news, falling stock.",
+"Delivered $121bn of digital sales over the comparable period, so it is not absent from the e-commerce shift.",
+"US holiday retail sales excluding gas and autos rose 5.7% year on year, the strongest since 2022, with the NRF forecasting $1.013tn for Nov–Dec, up 4.2% and the first trillion-dollar season."],
+cat:["Fiscal Q4 earnings in Feb — outside the window"],
+ev:"high",note:"A textbook case of the thing this tool cannot see: the news was good and the stock still finished the month down, because expectations were already there. No earnings inside the window either, which removes the main catalyst."},
+{s:"Retail",r:3,t:"COST",n:"Costco",lean:"neut",conv:3,px:"n/a",
+dr:["Added 6.6% on the holiday data but is set to end December lower.",
+"In-store sales grew only 2.9% against 13.7% for e-commerce — the warehouse model is weighted to the slower channel.",
+"Reports monthly sales, so it produces datapoints inside the window that most peers do not."],
+cat:["Monthly sales reports in Jan","Fiscal Q2 earnings in Mar"],
+ev:"med",note:"Monthly reporting is the useful feature here — it gives you two reads inside the 30 days rather than waiting for a quarter."},
+{s:"Retail",r:4,t:"HD",n:"Home Depot",lean:"bear",conv:3,px:"n/a",
+dr:["No company-specific December news flow captured in these sources.",
+"The direct casualty of the rate path: a moribund US housing market was explicitly cited as weighing on the sector, and the Fed is hiking into it with a 4.6% end-2027 projection.",
+"Holiday strength was concentrated in electronics and software, up 18.4% — not home improvement."],
+cat:["Fiscal Q4 earnings in Feb — outside the window"],
+ev:"med",note:"Housing turnover drives this business and mortgage rates drive housing turnover. Of everything in retail, this is the most directly damaged by a January hike."},
+{s:"Retail",r:5,t:"TGT",n:"Target",lean:"neut",conv:3,px:"n/a",
+dr:["Jumped 11% on the Mastercard holiday data — the largest move of any major retailer — but is still on course to end December lower.",
+"General merchandise mix is exposed to the discretionary trade-down that the 'affordability crisis' narrative describes, even as actual spending grew 5–5.7%."],
+cat:["Fiscal Q4 earnings in Feb — outside the window"],
+ev:"med",note:"The biggest single-day reaction in the sector and still a down month. That gap between reaction and trend is the most useful thing on this card."},
+{s:"Retail",r:6,t:"LOW",n:"Lowe's",lean:"bear",conv:2,px:"n/a",
+dr:["No company-specific December news flow captured in these sources.",
+"Same housing-market and rate exposure as Home Depot, with a higher share of discretionary DIY spend."],
+cat:["Fiscal Q4 earnings in Feb — outside the window"],
+ev:"low",note:"Thin company evidence; the lean rests on the housing read-through."},
+{s:"Retail",r:7,t:"TJX",n:"TJX Companies",lean:"neut",conv:2,px:"n/a",
+dr:["No company-specific December news flow captured in these sources.",
+"Off-price retail is the structural beneficiary of a trade-down, and the affordability narrative persisted through a strong spending season."],
+cat:["Fiscal Q4 earnings in Feb — outside the window"],
+ev:"low",note:"Thin evidence, but the one retail model that arguably benefits from the gap between strong headline spending and consumer anxiety."},
+{s:"Retail",r:8,t:"ROST",n:"Ross Stores",lean:"neut",conv:2,px:"n/a",
+dr:["No company-specific December news flow captured in these sources.",
+"Same off-price trade-down logic as TJX, with less international exposure."],
+cat:["Fiscal Q4 earnings in Feb — outside the window"],
+ev:"low",note:"Thin evidence."},
+{s:"Retail",r:9,t:"DG",n:"Dollar General",lean:"neut",conv:2,px:"n/a",
+dr:["No company-specific December news flow captured in these sources.",
+"Holiday growth was described as driven by wealthier shoppers, which is the wrong end of the income distribution for this business."],
+cat:["Fiscal Q4 earnings in Mar — outside the window"],
+ev:"low",note:"Thin evidence. The 'wealthy shoppers drive growth' framing in the holiday coverage is a mild negative here even though spending overall was strong."},
+{s:"Retail",r:10,t:"SHOP",n:"Shopify",lean:"bull",conv:3,px:"~$104.86",
+dr:["Named alongside Amazon and Walmart as positioned to benefit from record Black Friday spending, with digital retail up 11%.",
+"E-commerce grew 13.7% against in-store at 2.9% — Shopify is pure exposure to the faster channel.",
+"Trades at a high multiple (around 102x) which makes it the most rate-sensitive name in the sector."],
+cat:["Q4 earnings in Feb — outside the window"],
+ev:"med",note:"Direct exposure to the strongest trend in the retail data, paired with the valuation most vulnerable to a January hike. Those two forces genuinely offset; the bullish lean is on the news flow alone."},
+
+// ---------------- SPORTS ----------------
+{s:"Sports",r:1,t:"NKE",n:"Nike",lean:"neut",conv:3,px:"n/a",
+dr:["Fiscal 2026 revenue of $46.398bn with a reported gross margin of 42.9% for the year ended 31 May.",
+"Described as dependent on inventory, distribution and consumer demand rather than sponsorship — so it trades as a consumer discretionary name, not a sports name.",
+"Holiday spending grew 5–5.7% overall, but the strength was concentrated in electronics and software, not apparel and footwear."],
+cat:["Fiscal Q2 earnings — check timing, may fall inside the window"],
+ev:"med",note:"The largest name in this sector by far and the one with real financials behind it. Treat it as a consumer stock: the holiday data was good in aggregate and unremarkable for footwear specifically."},
+{s:"Sports",r:2,t:"FWONK",n:"Liberty Media (Formula One)",lean:"neut",conv:3,px:"~$106–108 (Dec)",
+dr:["Q2 2026 revenue fell nearly 40% year on year on race cancellations caused by Middle East conflict — the stock nevertheless rose about 4% on the day, on media-rights renewal commentary.",
+"Announced a 10-year extension of the Las Vegas Grand Prix through 2037.",
+"Owns 84% of MotoGP alongside F1; one year into that ownership with stated global growth plans.",
+"Sports spending and viewership have remained resilient despite inflation."],
+cat:["Q4 results in late Feb — outside the window","2027 race calendar confirmations"],
+ev:"med",note:"The race-cancellation hit was a one-off tied to a conflict that has since partly unwound — the same unwind that is pushing oil down. Long-dated contracted revenue makes this one of the more defensive names here, but there is no catalyst inside the 30 days."},
+{s:"Sports",r:3,t:"TKO",n:"TKO Group Holdings",lean:"neut",conv:2,px:"n/a",
+dr:["Holds UFC and WWE — live sports and entertainment with contracted media-rights revenue.",
+"No company-specific December news flow captured in these sources."],
+cat:["Q4 earnings in Feb — outside the window"],
+ev:"low",note:"Thin evidence. The media-rights model is the attraction: revenue is contracted years ahead, which insulates it from a one-month macro swing."},
+{s:"Sports",r:4,t:"DKNG",n:"DraftKings",lean:"neut",conv:2,px:"n/a",
+dr:["No company-specific December news flow captured in these sources.",
+"High-beta consumer discretionary with no profitability cushion, which makes it one of the more rate-sensitive names in this group."],
+cat:["Q4 earnings in Feb","NFL playoffs and Super Bowl handle through Jan — seasonal peak"],
+ev:"low",note:"Thin company evidence, but the seasonal catalyst is real and dated: January is the highest-handle month of the US betting calendar."},
+{s:"Sports",r:5,t:"FLUT",n:"Flutter Entertainment",lean:"neut",conv:2,px:"n/a",
+dr:["No company-specific December news flow captured in these sources.",
+"Owns FanDuel, so it shares DraftKings' January playoff seasonality with more international diversification."],
+cat:["Q4 earnings in Feb","NFL playoff handle through Jan"],
+ev:"low",note:"Thin evidence; same seasonal logic as DKNG with a broader geographic base."},
+{s:"Sports",r:6,t:"DKS",n:"Dick's Sporting Goods",lean:"neut",conv:2,px:"n/a",
+dr:["No company-specific December news flow captured in these sources.",
+"Holiday retail sales grew 5.7% excluding gas and autos, but in-store grew only 2.9% and this is a predominantly physical retailer."],
+cat:["Fiscal Q4 earnings in Mar — outside the window"],
+ev:"low",note:"Thin evidence. The in-store versus online split in the holiday data is the relevant fact and it is unflattering."},
+{s:"Sports",r:7,t:"AS",n:"Amer Sports",lean:"neut",conv:2,px:"n/a",
+dr:["No company-specific December news flow captured in these sources."],
+cat:["Q4 earnings in Feb — outside the window"],
+ev:"low",note:"Thin evidence."},
+{s:"Sports",r:8,t:"MSGS",n:"Madison Square Garden Sports",lean:"neut",conv:2,px:"n/a",
+dr:["No company-specific December news flow captured in these sources.",
+"Franchise-value asset rather than an operating business — trades on sports-team valuations more than on quarterly results."],
+cat:["Fiscal Q2 earnings in Feb — outside the window"],
+ev:"low",note:"Thin evidence. Rising rates are a genuine headwind for any asset valued off long-dated private-market comparables."},
+{s:"Sports",r:9,t:"MANU",n:"Manchester United",lean:"neut",conv:2,px:"n/a",
+dr:["Football club operations — results driven by on-pitch performance and competition qualification.",
+"No company-specific December news flow captured in these sources."],
+cat:["Fiscal Q2 results in Feb — outside the window"],
+ev:"low",note:"Thin evidence. The honest note on this one is that sporting results move it more than financial news does, which puts it outside what a news-flow model can usefully score."},
+{s:"Sports",r:10,t:"UAA",n:"Under Armour",lean:"neut",conv:2,px:"n/a",
+dr:["No company-specific December news flow captured in these sources.",
+"Small-cap discretionary apparel in a month when holiday strength skewed to electronics and to wealthier shoppers."],
+cat:["Fiscal Q3 earnings in Feb — outside the window"],
+ev:"low",note:"Thin evidence. The weakest-positioned name in a sector that is itself the thinnest on this list."},
+
+// ---------------- ENERGY ----------------
+{s:"Energy",r:1,t:"XOM",n:"ExxonMobil",lean:"bear",conv:5,px:"$152.54 (11 Dec)",
+dr:["Fell 5.26% on 11 Dec as crude hit four-month lows, after dropping 14.5% in November to $160.18 — without missing earnings. The 2026 record close was $187.25 on 30 Oct.",
+"The IEA's 11 Dec Oil Market Report forecasts global supply exceeding demand by roughly 2.5m barrels a day in 2027 and cut its 2027 supply forecast by 1.3m b/d.",
+"The EIA's December outlook puts Brent averaging $85 in 2027, down from $96 in 2026, with global stocks building by more than 1m b/d in Q4 2026.",
+"Its own 2027 plan, published 1 Dec, carries the footnote 'Assumes Strait of Hormuz fully opened for the entirety of 2027' — the same assumption the glut forecasts rest on.",
+"Morgan Stanley cut its price target, expecting Gulf supply to recover and inventories to rebuild through 2027."],
+cat:["Q4 earnings early Feb","OPEC+ decisions — 2027 quotas were pushed to 6 June"],
+ev:"high",note:"Still up 27–29.6% for 2026 on a war premium that is now unwinding. The cost programme is real — $2bn added in early December toward $20bn of reductions by 2030 — but it does not offset an $11 drop in the Brent assumption. The strongest bear case on this list."},
+{s:"Energy",r:2,t:"CVX",n:"Chevron",lean:"bear",conv:5,px:"$198.47 (11 Dec)",
+dr:["Fell 5.53% on 11 Dec as crude sank to four-month lows — a steeper drop than Exxon.",
+"Up 34.1% year to date, outperforming Exxon's 29.6%, which leaves more war premium to give back.",
+"Morgan Stanley cut its target alongside Exxon and ConocoPhillips on recovering Gulf supply.",
+"Higher leverage than Exxon: long-term debt to total capitalisation of 14.09% against 9.84%, with weaker dividend coverage.",
+"Traded at roughly 23x forward earnings against a five-year historical average near 12x."],
+cat:["Q4 earnings early Feb","OPEC+ quota decisions"],
+ev:"high",note:"The same glut thesis as Exxon with more leverage, a richer multiple and a bigger year-to-date gain to unwind. If the oil call is right, this falls harder."},
+{s:"Energy",r:3,t:"COP",n:"ConocoPhillips",lean:"bear",conv:4,px:"n/a",
+dr:["Morgan Stanley lowered its price target alongside XOM and CVX on 2027 supply recovery and inventory rebuilding.",
+"Pure-play upstream, so earnings track the crude price more directly than the integrated majors, which have refining to offset.",
+"Rose 0.88% in an overnight recovery after crude's sharp weekly drop — the analyst kept buy ratings while trimming targets."],
+cat:["Q4 earnings early Feb"],
+ev:"med",note:"No refining buffer. That makes it the highest-beta expression of the glut thesis among the large caps — which is also why it would rally hardest if OPEC+ is right that there is 'absolutely not' any sign of a 2027 glut."},
+{s:"Energy",r:4,t:"SLB",n:"SLB (Schlumberger)",lean:"bear",conv:3,px:"n/a",
+dr:["Exxon guided 2027 cash capex to $28–30bn, and oil producers are reported to be bracing for a tough year with layoffs — service spending follows producer budgets with a lag.",
+"December is budget season in the oil patch and the 2027 plans are landing against falling prices."],
+cat:["Q4 earnings mid-to-late Jan — one of the earliest energy reads in the window"],
+ev:"med",note:"Reports early, which makes it the sector's first hard read on whether 2027 budgets are actually being cut. Service companies feel capex discipline before producers feel it in earnings."},
+{s:"Energy",r:5,t:"EOG",n:"EOG Resources",lean:"bear",conv:2,px:"n/a",
+dr:["No company-specific December news flow captured in these sources.",
+"Shale producer fully exposed to the EIA's $85 Brent assumption for 2027, down from $96."],
+cat:["Q4 earnings late Feb — outside the window"],
+ev:"low",note:"Thin company evidence; the lean is the oil price and nothing else."},
+{s:"Energy",r:6,t:"PSX",n:"Phillips 66",lean:"neut",conv:3,px:"n/a",
+dr:["Refiner, so falling crude cuts input costs — the opposite exposure to the producers above.",
+"Asian diesel premiums tripled as buyers scrambled to secure 2027 supply, and European refiners are retreating while Dangote eyes a third megarefinery.",
+"Rising inventories and building stocks generally support refining margins."],
+cat:["Q4 earnings late Jan"],
+ev:"med",note:"The one place in energy where the glut is a tailwind rather than a headwind. Tripling diesel premiums against retreating European capacity is a genuinely constructive setup — and the inverse of the XOM and CVX cards."},
+{s:"Energy",r:7,t:"MPC",n:"Marathon Petroleum",lean:"neut",conv:3,px:"n/a",
+dr:["Largest US independent refiner — same crack-spread logic as PSX.",
+"Asian diesel premiums tripled on 2027 supply concerns; European refiners are retreating from the market.",
+"Oil stocks building by more than 1m b/d in Q4 2026 lowers feedstock costs."],
+cat:["Q4 earnings late Jan or early Feb"],
+ev:"med",note:"Paired with PSX, the refiners are the hedge against the producer bear case. If you build anything from this tracker, that pairing is more defensible than a one-way energy bet."},
+{s:"Energy",r:8,t:"WMB",n:"Williams Companies",lean:"neut",conv:3,px:"n/a",
+dr:["JPMorgan sees a bigger AI opportunity in power than in data centres, and natural gas infrastructure sits upstream of gas-fired generation.",
+"Natural gas was expected to fare better than oil, with the gas-powered AI data-centre buildout as the stated driver.",
+"Fee-based midstream revenue is less exposed to the commodity price than producers."],
+cat:["Q4 earnings in Feb — outside the window"],
+ev:"med",note:"The energy name least exposed to the glut thesis and most exposed to the AI power theme. Note the offsetting risk: midstream carries debt, and the Fed is hiking."},
+{s:"Energy",r:9,t:"OXY",n:"Occidental Petroleum",lean:"bear",conv:3,px:"n/a",
+dr:["No company-specific December news flow captured in these sources.",
+"The most leveraged of the large US producers, which amplifies both the oil price and the rate path.",
+"EIA sees Brent averaging $85 in 2027 against $96 in 2026; the IEA sees a 2.5m b/d surplus."],
+cat:["Q4 earnings in Feb — outside the window"],
+ev:"low",note:"Thin company evidence, but the combination of commodity leverage and balance-sheet leverage into a hiking cycle and a falling oil price is the worst macro pairing in this sector."},
+{s:"Energy",r:10,t:"VLO",n:"Valero Energy",lean:"neut",conv:3,px:"n/a",
+dr:["Pure-play refiner — the cleanest crack-spread exposure of the three refiners here.",
+"Asian diesel premiums tripled as buyers secured 2027 supply; European refining capacity is retreating.",
+"Benefits directly from the falling crude that damages the producers above."],
+cat:["Q4 earnings late Jan"],
+ev:"med",note:"No upstream at all, so nothing in the glut thesis works against it. Reports inside the window, which makes it the fastest test of whether the refining-margin story is real."}
+];
+
+// Staleness banner: this page is a dated snapshot and says so out loud once it expires.
+(function(){
+const BUILT=Date.UTC(2026,11,28),EXP=Date.UTC(2027,0,28),DAY=86400000;
+const el=document.getElementById("stale"),now=Date.now();
+const age=Math.floor((now-BUILT)/DAY),pl=n=>n===1?"":"s";
+if(now<EXP){
+const left=Math.ceil((EXP-now)/DAY);
+el.className="stale ok";
+el.innerHTML="<b>Current.</b> Built from news published to 28 Dec 2026 — "+age+" day"+pl(age)+
+" old. The 30-day horizon closes on 28 Jan 2027, "+left+" day"+pl(left)+" from now.";
+}else{
+const over=Math.floor((now-EXP)/DAY);
+el.className="stale old";
+el.innerHTML="<b>Expired — do not trade on this.</b> The 30-day horizon closed on 28 Jan 2027, "+over+
+" day"+pl(over)+" ago. The Fed decision of 27 January and the Q4 earnings round have since overtaken most of what follows, "+
+"particularly the banking and tech sections. Read every card below as a record of what the news said in December 2026, not as a view on today.";
+}
+})();
+
+const SEC=["All","Tech","Research","Industry","Banking","Retail","Sports","Energy"];
+const LEANS=[["all","All leans"],["bull","Bullish tilt"],["neut","Neutral"],["bear","Bearish tilt"]];
+let fSec="All",fLean="all",fSort="rank";
+
+const secF=document.getElementById("secF"),leanF=document.getElementById("leanF"),
+grid=document.getElementById("grid"),countEl=document.getElementById("count");
+
+SEC.forEach(s=>{const b=document.createElement("button");b.className="f";b.textContent=s;
+b.setAttribute("aria-pressed",s===fSec);b.onclick=()=>{fSec=s;sync();};secF.appendChild(b);});
+LEANS.forEach(([k,l])=>{const b=document.createElement("button");b.className="f";b.textContent=l;
+b.dataset.k=k;b.setAttribute("aria-pressed",k===fLean);b.onclick=()=>{fLean=k;sync();};leanF.appendChild(b);});
+document.getElementById("sortS").onchange=e=>{fSort=e.target.value;sync();};
+
+const LBL={bull:"Bullish tilt",bear:"Bearish tilt",neut:"Neutral"};
+const ORD={bull:0,neut:1,bear:2};
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+function dots(n){return '<span style="color:#a7b8cc">'+"●".repeat(n)+'</span><span style="color:#39424f">'+"●".repeat(5-n)+'</span>';}
+
+function card(d,i){
+const id="b"+i;
+return `<article class="c ${d.lean}">
+<button class="ch" aria-expanded="false" aria-controls="${id}">
+<div class="mid">
+<div class="tk">${d.t}</div>
+<div class="nm">${esc(d.n)} · ${d.s} #${d.r}</div>
+${d.px!=="n/a"?`<div class="px" style="margin-top:4px">${esc(d.px)}</div>`:""}
+</div>
+<div class="rt">
+<span class="pill ${d.lean}">${LBL[d.lean]}</span>
+<span class="conv" title="Conviction: evidence depth">${dots(d.conv)}</span>
+</div>
+</button>
+<div class="body" id="${id}" hidden>
+<div class="lab">News driving this</div>
+<ul>${d.dr.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+<div class="lab">Dated events in the window</div>
+<ul>${d.cat.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+<div class="lab">Read</div>
+<div style="color:#cdd6e2">${esc(d.note)}</div>
+<div class="meta">
+<span class="tag${d.ev==="low"?" lo":""}">${d.ev==="high"?"Company-specific dated news":d.ev==="med"?"Mixed company and sector evidence":"Thin evidence — sector read-through"}</span>
+<span class="tag">Conviction ${d.conv}/5</span>
+</div>
+</div></article>`;}
+
+function sync(){
+[...secF.children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===fSec));
+[...leanF.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===fLean));
+let rows=D.filter(d=>(fSec==="All"||d.s===fSec)&&(fLean==="all"||d.lean===fLean));
+if(fSort==="conv")rows=[...rows].sort((a,b)=>b.conv-a.conv||a.r-b.r);
+else if(fSort==="lean")rows=[...rows].sort((a,b)=>ORD[a.lean]-ORD[b.lean]||b.conv-a.conv);
+else rows=[...rows].sort((a,b)=>SEC.indexOf(a.s)-SEC.indexOf(b.s)||a.r-b.r);
+const nb=rows.filter(r=>r.lean==="bull").length,nr=rows.filter(r=>r.lean==="bear").length;
+countEl.textContent=`${rows.length} of 70 shown · ${nb} bullish tilt · ${nr} bearish tilt · ${rows.length-nb-nr} neutral · ${rows.filter(r=>r.ev==="low").length} on thin evidence`;
+grid.innerHTML=rows.map(card).join("");
+grid.querySelectorAll(".ch").forEach(b=>b.onclick=()=>{
+const body=document.getElementById(b.getAttribute("aria-controls"));
+const open=b.getAttribute("aria-expanded")==="true";
+b.setAttribute("aria-expanded",!open);body.hidden=open;});
+}
+sync();
+</script>
+</body>
+</html>
