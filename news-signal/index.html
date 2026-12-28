@@ -610,7 +610,9 @@ const LBL={bull:"Bullish tilt",bear:"Bearish tilt",neut:"Neutral"};
 const ORD={bull:0,neut:1,bear:2};
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 
-function dots(n){return '<span style="color:#a7b8cc">'+"●".repeat(n)+'</span><span style="color:#39424f">'+"●".repeat(5-n)+'</span>';}
+// Colour carries the rating visually; aria-label on the wrapper carries it for everyone else.
+function dots(n){return '<span aria-hidden="true" style="color:#a7b8cc">'+"●".repeat(n)+
+'</span><span aria-hidden="true" style="color:#39424f">'+"●".repeat(5-n)+'</span>';}
 
 function card(d,i){
 const id="b"+i;
@@ -623,7 +625,7 @@ ${d.px!=="n/a"?`<div class="px" style="margin-top:4px">${esc(d.px)}</div>`:""}
 </div>
 <div class="rt">
 <span class="pill ${d.lean}">${LBL[d.lean]}</span>
-<span class="conv" title="Conviction: evidence depth">${dots(d.conv)}</span>
+<span class="conv" role="img" title="Conviction: evidence depth" aria-label="Conviction ${d.conv} of 5">${dots(d.conv)}</span>
 </div>
 </button>
 <div class="body" id="${id}" hidden>
