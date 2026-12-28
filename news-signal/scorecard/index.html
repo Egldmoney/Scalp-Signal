@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News Signal — Scorecard</title>
+<meta name="claude:search" content="A scoring log that grades 70 locked stock calls from the News Signal catalyst tracker against the S&P 500. Enter closing prices at each scoring date and it computes hit rate, excess return and whether the record is distinguishable from coin-flipping. Shows the minimum hits needed to claim skill. Similar to a trading journal, a forecast track record or a prediction scorebook.">
+<style>
+:root{--bg:#0e1116;--card:#171c24;--card2:#1e242e;--line:#2a323e;--tx:#e8edf4;--dim:#8d99a9;--faint:#5e6977;--bull:#3ecf8e;--bear:#f2555a;--neut:#e0a33a;--acc:#6ba3f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.wrap:last-of-type{padding-bottom:64px}
+h1,h2,h3{line-height:1.2;margin:0}
+a{color:var(--acc)}
+input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{padding:28px 0 18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.hd h1{font-size:clamp(24px,5vw,36px);letter-spacing:-.02em}
+.hd .sub{color:var(--dim);margin-top:8px;max-width:72ch;font-size:14.5px}
+.back{display:inline-block;margin-bottom:14px;font-size:13px}
+.warn{margin-top:16px;background:#1d1a12;border:1px solid #4a3c1a;border-left:3px solid var(--neut);border-radius:8px;padding:12px 14px;font-size:13.5px;color:#e4d7b4}
+.warn b{color:var(--neut)}
+</style>
+<div class="wrap">
+<header class="hd">
+<a class="back" href="../">← back to the tracker</a>
+<h1>Scorecard</h1>
+<div class="sub">The 70 calls made on 28 December 2026, locked and dated, waiting to be marked. This page exists to find out whether any of them were worth making. It is designed to be able to return the answer "no".</div>
+<div class="warn"><b>The rule, set before any result is known.</b> A call counts as correct only if it beat the S&amp;P 500 over the same window — upward for a bullish lean, downward for a bearish one. Measuring against zero instead would flatter the record enormously, because in a rising market almost everything rises. Neutral leans are excluded from the hit rate entirely: they cannot be right or wrong.</div>
+</header>
+</div>
+
+<style>
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:18px}
+.panel h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin-bottom:14px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+button.t{background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:8px 15px;font-size:13.5px;font-family:inherit;cursor:pointer}
+button.t[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#0b1119;font-weight:650}
+.bench{display:grid;gap:12px}
+@media(min-width:620px){.bench{grid-template-columns:1fr 1fr}}
+.fld label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);font-weight:650;margin-bottom:5px}
+.fld input{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--tx);border-radius:7px;padding:9px 11px;font-variant-numeric:tabular-nums}
+.fld input:focus{outline:2px solid var(--acc);outline-offset:-1px}
+.fld .hint{font-size:11.5px;color:var(--faint);margin-top:4px}
+.locked{font-variant-numeric:tabular-nums;background:var(--card2);border:1px dashed var(--line);border-radius:7px;padding:9px 11px;color:var(--dim)}
+</style>
+<div class="wrap">
+<section class="panel">
+<h2>1 · Pick the window</h2>
+<div class="tabs" id="winTabs"></div>
+<div class="bench">
+<div class="fld"><label>S&amp;P 500 at the start</label>
+<div class="locked">7,418.97 — 28 Dec 2026 close (locked)</div>
+<div class="hint">Every call is measured against this. It does not change.</div></div>
+<div class="fld"><label for="bnow">S&amp;P 500 at the scoring date</label>
+<input id="bnow" type="number" step="0.01" inputmode="decimal" placeholder="e.g. 7800.00">
+<div class="hint">Enter this first — nothing scores without a benchmark.</div></div>
+</div>
+</section>
+</div>
+
+<style>
+.res{display:grid;gap:12px}
+@media(min-width:760px){.res{grid-template-columns:repeat(3,1fr)}}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:14px}
+.stat .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);font-weight:650}
+.stat .v{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:5px;font-variant-numeric:tabular-nums}
+.stat .d{font-size:12px;color:var(--dim);margin-top:4px}
+.v.up{color:var(--bull)}.v.dn{color:var(--bear)}.v.mut{color:var(--faint)}
+.verdict{margin-top:14px;border-radius:9px;padding:13px 15px;font-size:13.5px;border:1px solid}
+.verdict.chance{background:#1d1a12;border-color:#4a3c1a;color:#e4d7b4}
+.verdict.skill{background:#101a16;border-color:#214a37;color:#9fd9bd}
+.verdict.empty{background:var(--card2);border-color:var(--line);color:var(--dim)}
+.verdict b{font-weight:700}
+.split{margin-top:16px;display:grid;gap:10px}
+@media(min-width:620px){.split{grid-template-columns:1fr 1fr}}
+.srow{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;background:var(--card2);border:1px solid var(--line);border-radius:8px;font-size:13px}
+.srow span:last-child{font-variant-numeric:tabular-nums;font-weight:650}
+</style>
+<div class="wrap">
+<section class="panel">
+<h2>2 · What the record says</h2>
+<div class="res" id="stats"></div>
+<div id="verdict"></div>
+<div class="split" id="splits"></div>
+</section>
+</div>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--faint);font-weight:650;padding:0 8px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.tk{font-weight:700}
+.sm{font-size:11.5px;color:var(--faint)}
+.lp{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 6px;border-radius:4px;white-space:nowrap}
+.lp.bull{background:rgba(62,207,142,.14);color:var(--bull)}
+.lp.bear{background:rgba(242,85,90,.14);color:var(--bear)}
+.lp.neut{background:rgba(224,163,58,.14);color:var(--neut)}
+td input{width:94px;background:var(--bg);border:1px solid var(--line);color:var(--tx);border-radius:6px;padding:6px 8px;font-size:12.5px;font-variant-numeric:tabular-nums}
+td input:focus{outline:2px solid var(--acc);outline-offset:-1px}
+.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.mark{font-weight:700;font-size:12px;white-space:nowrap}
+.mark.ok{color:var(--bull)}.mark.no{color:var(--bear)}.mark.na{color:var(--faint);font-weight:500}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.rq{font-size:10px;color:var(--neut)}
+</style>
+<div class="wrap">
+<section class="panel">
+<h2>3 · Mark the calls</h2>
+<div class="tabs" id="secTabs"></div>
+<div class="scroll"><table>
+<thead><tr><th>Call</th><th>Lean</th><th>Conv</th><th class="num">Start</th><th class="num">Price now</th><th class="num">vs S&amp;P</th><th>Result</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+</section>
+</div>
+
+<style>
+.acts{display:flex;gap:9px;flex-wrap:wrap}
+button.a{background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:10px 15px;font-size:13.5px;font-family:inherit;cursor:pointer}
+button.a:hover{border-color:#3d4858}
+button.a.danger{color:var(--bear)}
+.note{font-size:12.5px;color:var(--faint);margin-top:11px}
+.meth p{margin:0 0 12px;font-size:13.5px;color:#cdd6e2}
+.meth h3{font-size:13.5px;margin:18px 0 7px}
+.meth ul{padding-left:18px;font-size:13.5px;color:#cdd6e2}
+.meth li{margin-bottom:6px}
+textarea{width:100%;height:120px;background:var(--bg);border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:10px;font:12px ui-monospace,monospace;margin-top:10px}
+</style>
+<div class="wrap">
+<section class="panel">
+<h2>4 · Get the record out</h2>
+<div class="acts">
+<button class="a" id="csv">Copy as CSV</button>
+<button class="a" id="json">Copy as JSON</button>
+<button class="a danger" id="clear">Clear entered prices</button>
+</div>
+<div class="note" id="saveNote">Entries save in this browser only. They do not reach any server, any other device, or me. Copy them out if they matter.</div>
+<textarea id="out" readonly hidden aria-label="Exported data"></textarea>
+</section>
+
+<section class="panel meth">
+<h2>Why it is built this way</h2>
+<h3>The calls are locked</h3>
+<p>All 70 leans, their conviction ratings and their reference prices were fixed on 28 December 2026 and are baked into this page's source. Nothing here can edit them. A track record you can revise after the fact is not a track record — it is a memory of having been right.</p>
+<h3>Everything is measured against the index</h3>
+<p>The benchmark is the S&amp;P 500 at 7,418.97 on 28 December 2026. A bullish call that gained 5% while the index gained 8% is recorded as <b>wrong</b>. This is the measure most tracking tools quietly avoid, because it converts a lot of apparent skill into beta.</p>
+<h3>Coin-flipping is the thing to beat</h3>
+<p>With a directional calls, chance alone delivers about half of them. The page computes how many you would need correct before the result is distinguishable from luck at the 95% level, and refuses to call anything skill below that line. Expect the honest verdict for a long time: samples this small very rarely clear it.</p>
+<h3>The conviction test</h3>
+<p>The split by conviction is the sharpest question on the page. If the five-dot calls do not beat the two-dot calls, then the conviction rating carries no information and should be deleted rather than displayed. Watch that number more closely than the headline hit rate.</p>
+<h3>What a blank means</h3>
+<p>Only 15 of the 26 directional calls carry a reference price from 28 December; the tracker never captured one for the rest. Those rows cannot be scored and are left out of every statistic rather than guessed at. Entering a price yourself now is fine, but it is a weaker record — the lean was fixed on the 28th and the starting price was not.</p>
+<h3>The outcome to expect</h3>
+<p>Most likely, after both windows close, this page will report that the calls were indistinguishable from chance. That is a result, not a failure of the page. It costs one evening to learn and saves whatever you would have staked on the belief that reading the news is an edge.</p>
+</section>
+</div>
+
+<script>
+const LOCKED=[{"t":"NVDA","sec":"Tech","rank":1,"lean":"bear","conv":5,"ref":134.93,"q":"approx"},{"t":"AAPL","sec":"Tech","rank":2,"lean":"neut","conv":3,"ref":349.46,"q":"approx"},{"t":"MSFT","sec":"Tech","rank":3,"lean":"neut","conv":3,"ref":460.0,"q":"approx"},{"t":"GOOGL","sec":"Tech","rank":4,"lean":"bear","conv":5,"ref":277.0,"q":"range"},{"t":"META","sec":"Tech","rank":5,"lean":"bull","conv":4,"ref":730.22,"q":"exact"},{"t":"AVGO","sec":"Tech","rank":6,"lean":"bull","conv":5,"ref":397.26,"q":"exact"},{"t":"TSLA","sec":"Tech","rank":7,"lean":"bear","conv":4,"ref":363.56,"q":"approx"},{"t":"AMD","sec":"Tech","rank":8,"lean":"bear","conv":4,"ref":475.64,"q":"approx"},{"t":"TSM","sec":"Tech","rank":9,"lean":"neut","conv":3,"ref":372.0,"q":"approx"},{"t":"MU","sec":"Tech","rank":10,"lean":"neut","conv":3,"ref":null,"q":"none"},{"t":"LLY","sec":"Research","rank":1,"lean":"bull","conv":5,"ref":1295.07,"q":"exact"},{"t":"NVO","sec":"Research","rank":2,"lean":"bull","conv":4,"ref":null,"q":"none"},{"t":"JNJ","sec":"Research","rank":3,"lean":"neut","conv":2,"ref":null,"q":"none"},{"t":"ABBV","sec":"Research","rank":4,"lean":"neut","conv":2,"ref":null,"q":"none"},{"t":"MRK","sec":"Research","rank":5,"lean":"neut","conv":3,"ref":null,"q":"none"},{"t":"AZN","sec":"Research","rank":6,"lean":"bear","conv":3,"ref":null,"q":"none"},{"t":"PFE","sec":"Research","rank":7,"lean":"neut","conv":2,"ref":null,"q":"none"},{"t":"AMGN","sec":"Research","rank":8,"lean":"neut","conv":2,"ref":null,"q":"none"},{"t":"NVS","sec":"Research","rank":9,"lean":"neut","conv":2,"ref":null,"q":"none"},{"t":"VRTX","sec":"Research","rank":10,"lean":"neut","conv":2,"ref":null,"q":"none"},{"t":"GE","sec":"Industry","rank":1,"lean":"bull","conv":4,"ref":340.18,"q":"approx"},{"t":"CAT","sec":"Industry","rank":2,"lean":"neut","conv":3,"ref":null,"q":"none"},{"t":"RTX","sec":"Industry","rank":3,"lean":"neut","conv":3,"ref":198.84,"q":"approx"},{"t":"BA","sec":"Industry","rank":4,"lean":"bull","conv":4,"ref":162.09,"q":"exact"},{"t":"GEV","sec":"Industry","rank":5,"lean":"bull","conv":4,"ref":817.16,"q":"exact"},{"t":"HON","sec":"Industry","rank":6,"lean":"neut","conv":2,"ref":223.8,"q":"approx"},{"t":"UNP","sec":"Industry","rank":7,"lean":"neut","conv":2,"ref":null,"q":"none"},{"t":"LMT","sec":"Industry","rank":8,"lean":"neut","conv":3,"ref":null,"q":"none"},{"t":"DE","sec":"Industry","rank":9,"lean":"neut","conv":2,"ref":null,"q":"none"},{"t":"NOC","sec":"Industry","rank":10,"lean":"neut","conv":2,"ref":null,"q":"none"},{"t":"JPM","sec":"Banking","rank":1,"lean":"neut","conv":5,"ref":300.0,"q":"approx"},{"t":"BAC","sec":"Banking","rank":2,"lean":"bear","conv":4,"ref":46.11,"q":"approx"},{"t":"WFC","sec":"Banking","rank":3,"lean":"neut","conv":4,"ref":null,"q":"none"},{"t":"GS","sec":"Banking","rank":4,"lean":"neut","conv":5,"ref":814.51,"q":"approx"},{"t":"MS","sec":"Banking","rank":5,"lean":"neut","conv":4,"ref":null,"q":"none"},{"t":"C","sec":"Banking","rank":6,"lean":"neut","conv":4,"ref":108.27,"q":"approx"},{"t":"SCHW","sec":"Banking","rank":7,"lean":"neut","conv":2,"ref":null,"q":"none"},{"t":"USB","sec":"Banking","rank":8,"lean":"bear","conv":3,"ref":null,"q":"none"},{"t":"PNC","sec":"Banking","rank":9,"lean":"bear","conv":3,"ref":null,"q":"none"},{"t":"TFC","sec":"Banking","rank":10,"lean":"bear","conv":2,"ref":null,"q":"none"},{"t":"AMZN","sec":"Retail","rank":1,"lean":"bull","conv":5,"ref":273.45,"q":"approx"},{"t":"WMT","sec":"Retail","rank":2,"lean":"neut","conv":4,"ref":123.4,"q":"approx"},{"t":"COST","sec":"Retail","rank":3,"lean":"neut","conv":3,"ref":null,"q":"none"},{"t":"HD","sec":"Retail","rank":4,"lean":"bear","conv":3,"ref":null,"q":"none"},{"t":"TGT","sec":"Retail","rank":5,"lean":"neut","conv":3,"ref":null,"q":"none"},{"t":"LOW","sec":"Retail","rank":6,"lean":"bear","conv":2,"ref":null,"q":"none"},{"t":"TJX","sec":"Retail","rank":7,"lean":"neut","conv":2,"ref":null,"q":"none"},{"t":"ROST","sec":"Retail","rank":8,"lean":"neut","conv":2,"ref":null,"q":"none"},{"t":"DG","sec":"Retail","rank":9,"lean":"neut","conv":2,"ref":null,"q":"none"},{"t":"SHOP","sec":"Retail","rank":10,"lean":"bull","conv":3,"ref":104.86,"q":"approx"},{"t":"NKE","sec":"Sports","rank":1,"lean":"neut","conv":3,"ref":null,"q":"none"},{"t":"FWONK","sec":"Sports","rank":2,"lean":"neut","conv":3,"ref":107.0,"q":"range"},{"t":"TKO","sec":"Sports","rank":3,"lean":"neut","conv":2,"ref":null,"q":"none"},{"t":"DKNG","sec":"Sports","rank":4,"lean":"neut","conv":2,"ref":null,"q":"none"},{"t":"FLUT","sec":"Sports","rank":5,"lean":"neut","conv":2,"ref":null,"q":"none"},{"t":"DKS","sec":"Sports","rank":6,"lean":"neut","conv":2,"ref":null,"q":"none"},{"t":"AS","sec":"Sports","rank":7,"lean":"neut","conv":2,"ref":null,"q":"none"},{"t":"MSGS","sec":"Sports","rank":8,"lean":"neut","conv":2,"ref":null,"q":"none"},{"t":"MANU","sec":"Sports","rank":9,"lean":"neut","conv":2,"ref":null,"q":"none"},{"t":"UAA","sec":"Sports","rank":10,"lean":"neut","conv":2,"ref":null,"q":"none"},{"t":"XOM","sec":"Energy","rank":1,"lean":"bear","conv":5,"ref":152.54,"q":"exact"},{"t":"CVX","sec":"Energy","rank":2,"lean":"bear","conv":5,"ref":198.47,"q":"exact"},{"t":"COP","sec":"Energy","rank":3,"lean":"bear","conv":4,"ref":null,"q":"none"},{"t":"SLB","sec":"Energy","rank":4,"lean":"bear","conv":3,"ref":null,"q":"none"},{"t":"EOG","sec":"Energy","rank":5,"lean":"bear","conv":2,"ref":null,"q":"none"},{"t":"PSX","sec":"Energy","rank":6,"lean":"neut","conv":3,"ref":null,"q":"none"},{"t":"MPC","sec":"Energy","rank":7,"lean":"neut","conv":3,"ref":null,"q":"none"},{"t":"WMB","sec":"Energy","rank":8,"lean":"neut","conv":3,"ref":null,"q":"none"},{"t":"OXY","sec":"Energy","rank":9,"lean":"bear","conv":3,"ref":null,"q":"none"},{"t":"VLO","sec":"Energy","rank":10,"lean":"neut","conv":3,"ref":null,"q":"none"}];
+const BENCH_REF=7418.97, BENCH_DATE="28 Dec 2026";
+const WINDOWS=[{id:"m1",label:"1 month — 28 Jan 2027"},{id:"y1",label:"12 months — 28 Dec 2027"}];
+const SECTORS=["All","Tech","Research","Industry","Banking","Retail","Sports","Energy"];
+const KEY="news-signal-scorecard-v1";
+
+let S={prices:{m1:{},y1:{}},refAdded:{},bench:{m1:null,y1:null}};
+let win="m1", sec="All";
+
+function load(){
+  try{const raw=localStorage.getItem(KEY); if(raw){const p=JSON.parse(raw);
+    if(p&&typeof p==="object"){S={prices:{m1:{},y1:{},...(p.prices||{})},refAdded:p.refAdded||{},
+      bench:{m1:null,y1:null,...(p.bench||{})}};}}}catch(e){}
+}
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){
+  document.getElementById("saveNote").textContent=
+  "This browser refused to save (private mode blocks it). Everything still works, but it is gone when you close the tab — copy it out.";} }
+
+const num=v=>{const n=parseFloat(v); return isFinite(n)&&n>0?n:null;};
+const pct=x=>(x>=0?"+":"")+(x*100).toFixed(1)+"%";
+const refOf=r=>r.ref!=null?r.ref:(S.refAdded[r.t]?S.refAdded[r.t].price:null);
+
+function benchRet(){const b=num(S.bench[win]); return b?(b-BENCH_REF)/BENCH_REF:null;}
+
+function scoreRow(r){
+  const start=refOf(r), now=num(S.prices[win][r.t]), br=benchRet();
+  if(start==null||now==null||br==null) return {state:"pending",start:start};
+  const ret=(now-start)/start, ex=ret-br;
+  if(r.lean==="neut") return {state:"neutral",start,ret,ex};
+  const ok=r.lean==="bull"?ex>0:ex<0;
+  return {state:ok?"hit":"miss",start,ret,ex};
+}
+
+function allScored(){return LOCKED.map(r=>({r,s:scoreRow(r)}));}
+
+function renderStats(){
+  const rows=allScored().filter(x=>x.s.state==="hit"||x.s.state==="miss");
+  const hits=rows.filter(x=>x.s.state==="hit").length, n=rows.length;
+  const el=document.getElementById("stats"), v=document.getElementById("verdict");
+  const directional=LOCKED.filter(r=>r.lean!=="neut").length;
+  const scorable=LOCKED.filter(r=>r.lean!=="neut"&&refOf(r)!=null).length;
+
+  if(!n){
+    el.innerHTML=`<div class="stat"><div class="k">Marked</div><div class="v mut">0</div>
+      <div class="d">of ${scorable} scorable directional calls</div></div>
+      <div class="stat"><div class="k">Hit rate</div><div class="v mut">—</div><div class="d">needs a benchmark and prices</div></div>
+      <div class="stat"><div class="k">Verdict</div><div class="v mut">—</div><div class="d">nothing to judge yet</div></div>`;
+    v.className="verdict empty";
+    v.innerHTML=`<b>Nothing scored yet.</b> Enter the S&amp;P level for this window, then prices for any of the ${scorable} scorable calls. ${directional-scorable} of the ${directional} directional calls have no starting price and can never be scored from the locked data.`;
+    document.getElementById("splits").innerHTML="";
+    return;
+  }
+
+  const rate=hits/n;
+  // one-sided 95% threshold against a fair coin, normal approximation
+  const need=Math.ceil(n*(0.5+1.645*Math.sqrt(0.25/n)));
+  const beats=hits>=need;
+  const wins=rows.filter(x=>x.s.state==="hit"), losses=rows.filter(x=>x.s.state==="miss");
+  const avg=a=>a.length?a.reduce((t,x)=>t+Math.abs(x.s.ex),0)/a.length:0;
+  const net=rows.reduce((t,x)=>t+(x.r.lean==="bull"?x.s.ex:-x.s.ex),0)/n;
+
+  el.innerHTML=`
+  <div class="stat"><div class="k">Hit rate</div>
+    <div class="v ${beats?"up":"mut"}">${(rate*100).toFixed(0)}%</div>
+    <div class="d">${hits} of ${n} marked · coin flip is 50%</div></div>
+  <div class="stat"><div class="k">Avg excess per call</div>
+    <div class="v ${net>=0?"up":"dn"}">${pct(net)}</div>
+    <div class="d">vs the index, direction applied</div></div>
+  <div class="stat"><div class="k">Needed for skill</div>
+    <div class="v ${beats?"up":"mut"}">${need}/${n}</div>
+    <div class="d">95% confidence vs chance</div></div>`;
+
+  v.className="verdict "+(beats?"skill":"chance");
+  v.innerHTML=beats
+   ? `<b>Better than chance — just.</b> ${hits} of ${n} clears the ${need} needed at 95% confidence. Treat it as weak evidence, not a system: ${n} calls is a small sample, one window is one market, and the next regime may not reward whatever this rewarded. Keep marking before you size anything behind it.`
+   : `<b>Indistinguishable from coin-flipping.</b> ${hits} of ${n} is below the ${need} needed to claim skill at 95% confidence. This is the expected result and it is the useful one: on this evidence the leans carry no edge over the index, and nothing here justifies putting money behind them. Average move when right ${pct(avg(wins))}, when wrong ${pct(avg(losses))}.`;
+
+  const tier=lo=>{const g=rows.filter(x=>lo?x.r.conv<=3:x.r.conv>=4);
+    return g.length?`${g.filter(x=>x.s.state==="hit").length}/${g.length} · ${((g.filter(x=>x.s.state==="hit").length/g.length)*100).toFixed(0)}%`:"none marked";};
+  const byLean=l=>{const g=rows.filter(x=>x.r.lean===l);
+    return g.length?`${g.filter(x=>x.s.state==="hit").length}/${g.length} · ${((g.filter(x=>x.s.state==="hit").length/g.length)*100).toFixed(0)}%`:"none marked";};
+  document.getElementById("splits").innerHTML=`
+    <div class="srow"><span>High conviction (4–5 dots)</span><span>${tier(false)}</span></div>
+    <div class="srow"><span>Low conviction (2–3 dots)</span><span>${tier(true)}</span></div>
+    <div class="srow"><span>Bullish calls</span><span>${byLean("bull")}</span></div>
+    <div class="srow"><span>Bearish calls</span><span>${byLean("bear")}</span></div>`;
+}
+
+function renderRows(){
+  const tb=document.getElementById("rows");
+  const list=LOCKED.filter(r=>sec==="All"||r.sec===sec);
+  tb.innerHTML=list.map(r=>{
+    const s=scoreRow(r), start=refOf(r), added=!r.ref&&S.refAdded[r.t];
+    const startCell=r.ref!=null
+      ? `<span class="num">${r.ref}</span>${r.q!=="exact"?` <span class="rq" title="${r.q==="range"?"midpoint of a quoted range":"approximate in the source"}">${r.q==="range"?"mid":"~"}</span>`:""}`
+      : `<input type="number" step="0.01" inputmode="decimal" placeholder="add start"
+           data-ref="${r.t}" value="${added?S.refAdded[r.t].price:""}" aria-label="Starting price for ${r.t}">`;
+    const mark=s.state==="hit"?`<span class="mark ok">Correct</span>`
+      :s.state==="miss"?`<span class="mark no">Wrong</span>`
+      :s.state==="neutral"?`<span class="mark na">Not scored</span>`
+      :`<span class="mark na">—</span>`;
+    return `<tr>
+      <td><div class="tk">${r.t}</div><div class="sm">${r.sec} #${r.rank}</div></td>
+      <td><span class="lp ${r.lean}">${r.lean==="bull"?"Bull":r.lean==="bear"?"Bear":"Neutral"}</span></td>
+      <td class="num sm">${r.conv}/5</td>
+      <td class="num">${startCell}${added?`<div class="sm">you added ${S.refAdded[r.t].at}</div>`:""}</td>
+      <td class="num"><input type="number" step="0.01" inputmode="decimal" placeholder="price"
+           data-px="${r.t}" value="${S.prices[win][r.t]??""}" aria-label="Price for ${r.t} at the scoring date"></td>
+      <td class="num ${s.ex==null?"":s.ex>=0?"":""}" style="${s.ex==null?"color:var(--faint)":s.ex>=0?"color:var(--bull)":"color:var(--bear)"}">${s.ex==null?"—":pct(s.ex)}</td>
+      <td>${mark}</td></tr>`;
+  }).join("");
+}
+
+function renderAll(){renderRows();renderStats();}
+
+function stamp(){const d=new Date();
+  return d.getDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]+" "+d.getFullYear();}
+
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.id==="bnow"){S.bench[win]=t.value;save();renderStats();return;}
+  if(t.dataset.px!=null){const k=t.dataset.px;
+    if(t.value==="")delete S.prices[win][k]; else S.prices[win][k]=t.value;
+    save();renderStats();return;}
+  if(t.dataset.ref!=null){const k=t.dataset.ref;
+    if(t.value==="")delete S.refAdded[k]; else S.refAdded[k]={price:parseFloat(t.value),at:stamp()};
+    save();renderStats();return;}
+});
+
+function tabs(el,items,cur,fn){
+  el.innerHTML=items.map(i=>`<button class="t" data-v="${i.id||i}" aria-pressed="${(i.id||i)===cur}">${i.label||i}</button>`).join("");
+  el.querySelectorAll("button").forEach(b=>b.onclick=()=>fn(b.dataset.v));
+}
+
+function rebuildTabs(){
+  tabs(document.getElementById("winTabs"),WINDOWS,win,v=>{win=v;
+    document.getElementById("bnow").value=S.bench[win]??"";rebuildTabs();renderAll();});
+  tabs(document.getElementById("secTabs"),SECTORS,sec,v=>{sec=v;rebuildTabs();renderRows();});
+}
+
+function toCSV(){
+  const h=["ticker","sector","rank","lean","conviction","window","start_price","start_source","price_now","stock_return","bench_return","excess","result"];
+  const br=benchRet();
+  const lines=LOCKED.map(r=>{const s=scoreRow(r),start=refOf(r);
+    return [r.t,r.sec,r.rank,r.lean,r.conv,win,start??"",r.ref!=null?"locked 28 Dec 2026":(S.refAdded[r.t]?"added "+S.refAdded[r.t].at:""),
+      S.prices[win][r.t]??"",s.ret!=null?(s.ret*100).toFixed(2):"",br!=null?(br*100).toFixed(2):"",
+      s.ex!=null?(s.ex*100).toFixed(2):"",s.state].join(",");});
+  return [h.join(","),...lines].join("\n");
+}
+
+function copy(text,btn){
+  const out=document.getElementById("out");
+  out.hidden=false; out.value=text; out.select();
+  const done=()=>{const o=btn.textContent;btn.textContent="Copied";setTimeout(()=>btn.textContent=o,1600);};
+  try{navigator.clipboard.writeText(text).then(done,()=>{});}catch(e){}
+}
+document.getElementById("csv").onclick=e=>copy(toCSV(),e.target);
+document.getElementById("json").onclick=e=>copy(JSON.stringify(
+  {benchmarkStart:BENCH_REF,benchmarkDate:BENCH_DATE,window:win,state:S,
+   calls:LOCKED.map(r=>({...r,result:scoreRow(r)}))},null,1),e.target);
+document.getElementById("clear").onclick=e=>{
+  if(e.target.dataset.armed){S={prices:{m1:{},y1:{}},refAdded:{},bench:{m1:null,y1:null}};
+    save();document.getElementById("bnow").value="";e.target.textContent="Clear entered prices";
+    delete e.target.dataset.armed;renderAll();return;}
+  e.target.dataset.armed="1";e.target.textContent="Tap again to confirm";
+  setTimeout(()=>{if(e.target.dataset.armed){delete e.target.dataset.armed;
+    e.target.textContent="Clear entered prices";}},4000);
+};
+
+// Survive a republish: the page draws its own fields, so it keeps its own state.
+const start=d=>{load(); if(d&&d.S)S={...S,...d.S};
+  rebuildTabs(); document.getElementById("bnow").value=S.bench[win]??""; renderAll();};
+window.claude?.hot?.snapshot?.(()=>({S}));
+if(window.claude?.hot?.ready) window.claude.hot.ready(start); else start({});
+</script>
+</body>
+</html>
